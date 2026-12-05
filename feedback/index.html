@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משוב והצעות · Premiere Hebrew Transcriber</title>
+<meta name="description" content="הצעות לשיפור, בקשות, שאלות ודיווח על באגים ב-Premiere Hebrew Transcriber.">
+<meta property="og:title" content="משוב והצעות · Premiere Hebrew Transcriber">
+<meta property="og:description" content="יש רעיון, בקשה או באג? אפשר לכתוב כאן.">
+<meta property="og:image" content="https://transcriber.brener.info/media/poster.jpg">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<script data-goatcounter="https://heb-transcriber.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+:root{
+  --bg:#0c0e12; --bg2:#13161c; --card:#171b22; --line:#262b35; --fg:#eef1f5; --muted:#9aa3b2; --dim:#6b7383;
+  --accent:#2f7cf6; --accent-hi:#4b8ff8; --accent-soft:#16233b; --ok:#5ccf8a; --warn:#f2bf5b;
+  --font:"Heebo",system-ui,sans-serif; --r:12px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.7}
+a{color:var(--accent-hi);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;height:60px;max-width:960px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);font-weight:700;font-size:16px;direction:ltr}
+.brand img{width:30px;height:30px}
+.brand:hover{text-decoration:none}
+header .back{margin-inline-start:auto;font-size:15px;color:var(--muted)}
+h1{font-size:40px;line-height:1.2;margin:56px 0 .6rem;font-weight:700}
+.lead{color:var(--muted);font-size:18px;margin:0 0 2rem}
+form{display:grid;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end}
+label{display:grid;gap:6px;font-size:15px;font-weight:500}
+label .opt{color:var(--dim);font-weight:400}
+.hint{color:var(--dim);font-size:13.5px;font-weight:400}
+input,select,textarea{font:inherit;font-size:16px;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:160px;resize:vertical;line-height:1.6}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3b2' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px;background-position:left 12px center;padding-inline-end:12px;padding-inline-start:40px}
+.ltr{direction:ltr;text-align:right}
+.bug{display:grid;gap:18px;border-inline-start:3px solid var(--warn);padding-inline-start:16px}
+.bug[hidden]{display:none}
+.bug p{margin:0;color:var(--muted);font-size:14.5px}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#fff;font:inherit;font-weight:500;font-size:17px;padding:12px 28px;border-radius:999px;border:0;cursor:pointer;justify-self:start}
+.btn:hover{background:var(--accent-hi)}
+.btn[disabled]{opacity:.6;cursor:default}
+.status{font-size:15px;margin:0}
+.status.err{color:var(--warn)}
+.done{display:none;background:var(--card);border:1px solid var(--line);border-inline-start:3px solid var(--ok);border-radius:var(--r);padding:24px}
+.done h2{margin:0 0 .4rem;font-size:22px}
+.done p{margin:0 0 .6rem;color:var(--muted)}
+.done button{font:inherit;background:none;border:0;color:var(--accent-hi);cursor:pointer;padding:0}
+.alt{color:var(--dim);font-size:14px;margin:18px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;color:var(--dim);font-size:14px}
+@media (max-width:760px){
+  h1{font-size:31px;margin-top:36px}
+  .row2{grid-template-columns:1fr}
+  form{padding:18px}
+  .brand{font-size:14px;white-space:nowrap}
+  header .back{font-size:14px;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/"><img src="/img/logo.svg" alt="">Premiere Hebrew Transcriber</a>
+  <a class="back" href="/">לאתר התוסף</a>
+</div></header>
+
+<main class="wrap">
+  <h1>משוב והצעות</h1>
+  <p class="lead">יש רעיון לשיפור, משהו שחסר לך, שאלה או באג? אפשר לכתוב כאן. כל פנייה נקראת.</p>
+
+  <form id="form" novalidate>
+    <label>סוג הפנייה
+      <select id="type" name="type" required>
+        <option value="idea">הצעה לשיפור או בקשה לפיצ׳ר</option>
+        <option value="bug">דיווח על באג</option>
+        <option value="question">שאלה</option>
+        <option value="other">אחר</option>
+      </select>
+    </label>
+
+    <div class="bug" id="bug" hidden>
+      <div class="row2">
+        <label>מערכת הפעלה
+          <select id="os" name="os">
+            <option value="Mac">Mac</option>
+            <option value="Windows">Windows</option>
+          </select>
+        </label>
+        <label>גרסת התוסף <span class="hint">מופיעה בראש הפאנל, ליד "תמלול"</span>
+          <input id="version" name="version" class="ltr" inputmode="decimal" autocomplete="off">
+        </label>
+      </div>
+      <p>הכי עוזר לדעת מה עשית, מה קרה ומה ציפית שיקרה. את קובץ היומן אפשר לשלוח במייל ל-<a href="mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber%20-%20log">studio@brener.info</a>. איפה הוא נמצא כתוב <a href="/guide#troubleshooting">במדריך</a>.</p>
+    </div>
+
+    <label>ההודעה
+      <textarea id="message" name="message" required></textarea>
+    </label>
+
+    <div class="row2">
+      <label>שם <span class="opt">(לא חובה)</span>
+        <input id="name" name="name" autocomplete="name">
+      </label>
+      <label>מייל <span class="opt">(לא חובה, אם רוצים תשובה)</span>
+        <input id="email" name="email" type="email" class="ltr" autocomplete="email">
+      </label>
+    </div>
+
+    <div class="hp" aria-hidden="true"><input type="checkbox" name="botcheck" id="botcheck" tabindex="-1"></div>
+
+    <button class="btn" id="send" type="submit">שליחה</button>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="done" id="done">
+    <h2>תודה, הפנייה נשלחה.</h2>
+    <p id="done-reply"></p>
+    <button type="button" id="again">לשלוח פנייה נוספת</button>
+  </div>
+
+  <p class="alt">מעדיפים מייל? <a href="mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber">studio@brener.info</a></p>
+</main>
+
+<footer><div class="wrap">© 2026 אריאל ברנר · <a href="/guide">מדריך שימוש</a> · <a href="/support-me">אהבת את הכלי? אפשר לפנק בכל סכום ♥</a></div></footer>
+
+<script>
+(function () {
+  // Web3Forms access key. It is safe to publish: it can only send mail to the address it was created for.
+  var ACCESS_KEY = "5a16654e-ea6a-47cd-b9fc-c5e239a012c0";
+  var TYPES = { idea: "הצעה לשיפור או בקשה לפיצ׳ר", bug: "דיווח על באג", question: "שאלה", other: "אחר" };
+  function $(id) { return document.getElementById(id); }
+  var type = $("type"), bug = $("bug"), status = $("status"), send = $("send");
+
+  try { var t = new URLSearchParams(location.search).get("type"); if (t && TYPES[t]) type.value = t; } catch (e) {}
+  if (/Win/i.test(navigator.platform || navigator.userAgent)) $("os").value = "Windows";
+  function syncBug() { bug.hidden = type.value !== "bug"; }
+  type.addEventListener("change", syncBug); syncBug();
+
+  fetch("https://api.github.com/repos/Studio-Brener/hebrew-transcriber/releases/latest").then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && j.tag_name) $("version").placeholder = "למשל " + String(j.tag_name).replace(/^v/, ""); }).catch(function () {});
+
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    status.className = "status"; status.textContent = "";
+    var msg = $("message").value.trim(), email = $("email").value.trim();
+    if (!msg) { status.className = "status err"; status.textContent = "צריך לכתוב הודעה."; $("message").focus(); return; }
+    if (email && !$("email").checkValidity()) { status.className = "status err"; status.textContent = "כתובת המייל לא נראית תקינה."; $("email").focus(); return; }
+    if ($("botcheck").checked) return;
+
+    var label = TYPES[type.value];
+    var data = {
+      access_key: ACCESS_KEY,
+      subject: "[" + label + "] Premiere Hebrew Transcriber",
+      from_name: $("name").value.trim() || "משוב מהאתר",
+      "סוג הפנייה": label,
+      "הודעה": msg,
+      "שם": $("name").value.trim() || "—",
+      "מייל": email || "—"
+    };
+    if (email) data.replyto = email;
+    if (type.value === "bug") { data["מערכת הפעלה"] = $("os").value; data["גרסת התוסף"] = $("version").value.trim() || "—"; }
+
+    send.disabled = true; send.textContent = "שולח…";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data)
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.success) throw new Error(j && j.message);
+      try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "feedback-" + type.value, title: "משוב: " + label, event: true }); } catch (e) {}
+      $("form").style.display = "none";
+      $("done-reply").textContent = email ? "אם צריך, אחזור אליך למייל שכתבת." : "לא השארת מייל, אז לא אוכל לחזור אליך. אם רוצים תשובה, אפשר לשלוח שוב עם מייל.";
+      $("done").style.display = "block";
+    }).catch(function () {
+      status.className = "status err";
+      status.innerHTML = "השליחה לא הצליחה. אפשר לנסות שוב, או לשלוח במייל ל-<a href=\"mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber\">studio@brener.info</a>.";
+    }).then(function () { send.disabled = false; send.textContent = "שליחה"; });
+  });
+
+  $("again").addEventListener("click", function () {
+    $("message").value = ""; $("done").style.display = "none"; $("form").style.display = ""; $("message").focus();
+  });
+})();
+</script>
+</body>
+</html>

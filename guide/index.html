@@ -144,12 +144,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
   <section id="services">
     <h2>שירותי תמלול</h2>
     <div class="table"><table>
-      <thead><tr><th></th><th>HappyScribe</th><th>ElevenLabs</th><th>ivrit.ai · מקומי</th></tr></thead>
+      <thead><tr><th></th><th>ElevenLabs · מומלץ</th><th>HappyScribe</th><th>ivrit.ai · מקומי</th></tr></thead>
       <tbody>
-        <tr><td>מחיר</td><td>בתשלום, לפי דקות אודיו</td><td>בתשלום, לפי דקות אודיו</td><td>חינם</td></tr>
+        <tr><td>מחיר</td><td>זול מאוד</td><td>יקר יותר</td><td>חינם</td></tr>
+        <tr><td>קליפים במקביל</td><td>עד 20</td><td>עד 10</td><td>עד 2</td></tr>
         <tr><td>איפה רץ</td><td>בענן</td><td>בענן</td><td>במחשב שלך</td></tr>
         <tr><td>זיהוי דוברים</td><td>כן</td><td>כן</td><td>רק לפי ערוץ, כשלכל דובר יש מיקרופון משלו</td></tr>
-        <tr><td>יתרה בפאנל</td><td>לא, רק באתר שלהם</td><td>כן, כמה קרדיט נשאר</td><td>לא רלוונטי</td></tr>
+        <tr><td>יתרה בפאנל</td><td>כן, כמה קרדיט נשאר</td><td>לא, רק באתר שלהם</td><td>לא רלוונטי</td></tr>
       </tbody>
     </table></div>
     <p>ליד כל שירות בלשונית <span class="ui">שירותים</span> מופיעים שני דברים:</p>
@@ -159,11 +160,17 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
     </ul>
     <p class="muted">בשירותי הענן האודיו נשלח רק לשירות שבחרת. מפתחות ה-API נשמרים ב-Keychain של המק או במנהל האישורים של Windows, ולא בקובץ פתוח.</p>
 
+    <h3>ElevenLabs · מומלץ</h3>
+    <p>לרוב העבודה זה השירות שאנחנו ממליצים עליו, משלוש סיבות:</p>
+    <ul class="list">
+      <li><b>הוא זול מאוד</b>, הרבה יותר מ-HappyScribe.</li>
+      <li><b>הוא מתמלל עד 20 קליפים במקביל</b>, לעומת 10 ב-HappyScribe, כך שתור ארוך מסתיים מהר יותר.</li>
+      <li><b>הוא מתמודד היטב עם כמה שפות באותו קליפ.</b> למשל ראיון שמדברים בו עברית ומשלבים משפטים באנגלית.</li>
+    </ul>
+    <p>יוצרים מפתח API בחשבון ב-ElevenLabs. אם מגבילים את ההרשאות של המפתח, צריך לאפשר לו <span class="menu">Speech to Text</span>, אחרת הפאנל יגיד שאין לו הרשאה. אחרי השמירה הפאנל מראה כמה קרדיט נשאר ומתי הוא מתחדש.</p>
+
     <h3>HappyScribe</h3>
     <p>יוצרים מפתח API בהגדרות החשבון באתר של HappyScribe, ומדביקים אותו בלשונית <span class="ui">שירותים</span> (<span class="ui">הוספת מפתח API</span>, ואז <span class="ui">שמירה</span>). הפאנל בודק את המפתח לפני שהוא שומר אותו. אם מופיע <span class="ui">המפתח תקין אבל לא נמצא workspace</span>, צריך ליצור workspace בחשבון ב-HappyScribe.</p>
-
-    <h3>ElevenLabs</h3>
-    <p>יוצרים מפתח API בחשבון ב-ElevenLabs. אם מגבילים את ההרשאות של המפתח, צריך לאפשר לו <span class="menu">Speech to Text</span>, אחרת הפאנל יגיד שאין לו הרשאה. אחרי השמירה הפאנל מראה כמה קרדיט נשאר ומתי הוא מתחדש.</p>
 
     <h3>ivrit.ai · מקומי</h3>
     <p>מודל עברית חינמי שרץ במחשב שלך, כך שהאודיו לא יוצא ממנו. בלשונית <span class="ui">שירותים</span> בוחרים תיקייה למודלים ולוחצים <span class="ui">הורדה</span>. ההורדה מ-Hugging Face, בלי חשבון. אם היא נקטעת, אפשר ללחוץ שוב והיא ממשיכה מאיפה שעצרה. יש שני מודלים:</p>
@@ -302,12 +309,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
       <dd>צילום מסך של הפאנל, גרסת המערכת, ואת קובץ היומן. בלשונית <span class="ui">אודות</span> יש כפתור שפותח את התיקייה שלו. הוא נמצא כאן:<br>
         <span class="os">Mac</span><span class="path">~/Library/Logs/premiere-transcriber.log</span><br>
         <span class="os">Windows</span><span class="path">%LOCALAPPDATA%\Premiere Transcriber\helper.log</span><br>
-        ושולחים ל-<a href="mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber">studio@brener.info</a>.</dd>
+        ושולחים ל-<a href="mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber">studio@brener.info</a>. אפשר גם לתאר את הבעיה ב<a href="/feedback?type=bug">טופס המשוב</a>, ולשלוח את קובץ היומן במייל.</dd>
     </dl>
   </section>
 </main>
 
-<footer><div class="wrap">© 2026 אריאל ברנר · הערות והצעות: <a href="mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber">studio@brener.info</a> · <a href="/support-me">אהבת את הכלי? אפשר לפנק בכל סכום ♥</a></div></footer>
+<footer><div class="wrap">© 2026 אריאל ברנר · <a href="/feedback">משוב והצעות</a> · <a href="mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber">studio@brener.info</a> · <a href="/support-me">אהבת את הכלי? אפשר לפנק בכל סכום ♥</a></div></footer>
 
 <script>
 document.getElementById("print").addEventListener("click", function () {

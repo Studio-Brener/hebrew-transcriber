@@ -76,6 +76,8 @@ ol.steps>li::before{content:counter(s);width:32px;height:32px;border-radius:50%;
 .ui{color:var(--fg);font-weight:500}
 .menu{direction:ltr;unicode-bidi:isolate;white-space:nowrap;color:var(--fg);font-weight:500}
 code,.path{font-family:var(--mono);font-size:13.5px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.compare .card.rec{border-color:#2f5fae;position:relative}
+.rec-badge{position:absolute;top:-11px;inset-inline-start:18px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:500;border-radius:999px;padding:1px 12px}
 .compare .card .tag{display:inline-block;font-size:13px;color:var(--accent-hi);background:var(--accent-soft);border-radius:999px;padding:1px 10px;margin-top:.6rem}
 details{border-bottom:1px solid var(--line);padding:14px 0}
 details:first-of-type{border-top:1px solid var(--line)}
@@ -106,7 +108,7 @@ footer .credits{direction:ltr;text-align:right}
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><img src="img/logo.svg" alt="">Premiere Hebrew Transcriber</a>
-  <nav><a href="#video">סרטון</a><a href="#how">איך זה עובד</a><a href="#install">התקנה</a><a href="#services">שירותי תמלול</a><a href="/guide">מדריך</a><a href="#faq">שאלות נפוצות</a><a href="#contact">יצירת קשר</a></nav>
+  <nav><a href="#video">סרטון</a><a href="#how">איך זה עובד</a><a href="#install">התקנה</a><a href="#services">שירותי תמלול</a><a href="/guide">מדריך</a><a href="#faq">שאלות נפוצות</a><a href="/feedback">משוב</a><a href="#contact">יצירת קשר</a></nav>
 </div></header>
 
 <main>
@@ -225,10 +227,10 @@ footer .credits{direction:ltr;text-align:right}
 
 <section id="services" class="compare"><div class="wrap">
   <h2>איזה שירות תמלול לבחור?</h2>
-  <p class="sub">מספיק אחד. אפשר להחליף בכל קליפ, מהתפריט בפאנל.</p>
+  <p class="sub">מספיק אחד, ולרוב העבודה אנחנו ממליצים על ElevenLabs. אפשר להחליף שירות לפני כל תמלול, מהתפריט בפאנל.</p>
   <div class="grid">
-    <div class="card"><h3>ElevenLabs</h3><p>מהיר, עם זיהוי דוברים. בתשלום לפי שימוש, והפאנל מראה כמה קרדיט נשאר.</p><span class="tag">ענן</span></div>
-    <div class="card"><h3>HappyScribe</h3><p>תמלול איכותי בעברית, בתשלום לפי דקות. היתרה מופיעה באתר של HappyScribe.</p><span class="tag">ענן</span></div>
+    <div class="card rec"><span class="rec-badge">מומלץ</span><h3>ElevenLabs</h3><p>זול מאוד, ומתמלל עד 20 קליפים במקביל. מתמלל היטב גם קליפ שמדברים בו עברית ואנגלית יחד, ומזהה דוברים. הפאנל מראה כמה קרדיט נשאר.</p><span class="tag">ענן</span></div>
+    <div class="card"><h3>HappyScribe</h3><p>תמלול איכותי בעברית, אבל יקר יותר, ועד 10 קליפים במקביל. היתרה מופיעה באתר של HappyScribe.</p><span class="tag">ענן</span></div>
     <div class="card"><h3>ivrit.ai · מקומי</h3><p>חינמי, והחומר לא יוצא מהמחשב. מורידים מודל פעם אחת (1.6GB). במק עם מעבד Apple הוא הכי מהיר מכולם. בווינדוז הוא רץ על כרטיס המסך (NVIDIA, AMD או Intel). במחשב בלי כרטיס מתאים הוא עובר לבד למעבד, ואז איטי יותר.</p><span class="tag">חינם ופרטי</span></div>
   </div>
 </div></section>
@@ -251,7 +253,7 @@ footer .credits{direction:ltr;text-align:right}
 
 <footer id="contact"><div class="wrap">
   <div><h4>Premiere Hebrew Transcriber</h4><p>© 2026 אריאל ברנר. כל הזכויות שמורות. לשימוש אישי בלבד, ואסור להפיץ או למכור את הכלי.</p></div>
-  <div><h4>יצירת קשר</h4><p>הערות, תקלות והצעות: <a href="mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber">studio@brener.info</a></p><p style="margin-top:.6rem"><a href="/support-me">אהבת את הכלי? אפשר לפנק בכל סכום ♥</a></p></div>
+  <div><h4>יצירת קשר</h4><p>הצעות לשיפור, בקשות ודיווח על באגים: <a href="/feedback">בטופס המשוב</a>, או במייל ל-<a href="mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber">studio@brener.info</a></p><p style="margin-top:.6rem"><a href="/support-me">אהבת את הכלי? אפשר לפנק בכל סכום ♥</a></p></div>
   <div><h4>רכיבי קוד פתוח</h4><p class="credits">FFmpeg · LGPL 2.1<br>Python · PSF License<br>whisper.cpp · MIT<br>ivrit.ai models · Apache 2.0</p></div>
 </div></footer>
 
