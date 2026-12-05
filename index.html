@@ -106,7 +106,7 @@ footer .credits{direction:ltr;text-align:right}
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><img src="img/logo.svg" alt="">Premiere Hebrew Transcriber</a>
-  <nav><a href="#video">סרטון</a><a href="#how">איך זה עובד</a><a href="#install">התקנה</a><a href="#services">שירותי תמלול</a><a href="#faq">שאלות נפוצות</a><a href="#contact">יצירת קשר</a></nav>
+  <nav><a href="#video">סרטון</a><a href="#how">איך זה עובד</a><a href="#install">התקנה</a><a href="#services">שירותי תמלול</a><a href="/guide">מדריך</a><a href="#faq">שאלות נפוצות</a><a href="#contact">יצירת קשר</a></nav>
 </div></header>
 
 <main>
@@ -178,20 +178,20 @@ footer .credits{direction:ltr;text-align:right}
 
 <section id="how"><div class="wrap">
   <h2>איך זה עובד</h2>
-  <p class="sub">הקלטה מתוך פרמייר: מהגרירה מפאנל הפרויקט, דרך התמלול, ועד הטקסט בעברית בפאנל Text.</p>
+  <p class="sub">הקלטה מתוך פרמייר: מהגרירה מפאנל הפרויקט, דרך בחירת הערוץ ושם הדובר, ועד הטקסט בעברית בפאנל Text.</p>
   <div class="how">
     <ol class="steps">
-      <li><div><b>גוררים קליפים לפאנל</b><p>ישר מפאנל הפרויקט. אפשר גם לבחור <span class="ui">כל מה שאין לו תמלול</span>.</p></div></li>
-      <li><div><b>הפאנל מכין את התור</b><p>בוחר לכל קליפ את הערוץ הנקי, ומדלג על קליפים שכבר יש להם תמלול.</p></div></li>
-      <li><div><b>לוחצים <span class="ui">התחל תמלול</span></b><p>כשהתור מסתיים, התמלול כבר בתוך הקליפ. פותחים את פאנל Text ועורכים לפי טקסט, עם שמות דוברים ותזמונים.</p></div></li>
+      <li><div><b>גוררים קליפים לפאנל</b><p>ישר מפאנל הפרויקט. אפשר גם ללחוץ <span class="ui">הוספת קליפים</span>, או <span class="ui">תמלל מהטיימליין</span> כדי לקחת את כל הקליפים בטיימליין.</p></div></li>
+      <li><div><b>הפאנל מכין את התור</b><p>בוחר לכל קליפ את הערוץ הנקי, ומדלג על קליפים שכבר יש להם תמלול. אפשר לשנות ערוץ ולתת שם לכל דובר.</p></div></li>
+      <li><div><b>לוחצים <span class="ui">תמלול</span></b><p>כשהתור מסתיים, התמלול כבר בתוך הקליפ. פותחים את פאנל Text ועורכים לפי טקסט, עם שמות דוברים ותזמונים.</p></div></li>
     </ol>
-    <div class="demo"><video id="demo" autoplay muted loop playsinline preload="metadata" poster="media/demo.jpg" width="1280" height="1000" aria-label="הדגמה: גרירת קליפים מפאנל הפרויקט לפאנל, תמלול, והתמלול בפאנל Text"><source src="media/demo.mp4" type="video/mp4"></video></div>
+    <div class="demo"><video id="demo" autoplay muted loop playsinline preload="metadata" poster="media/guide/add-clips.jpg" width="1280" height="906" aria-label="הדגמה: גרירת קליפים מפאנל הפרויקט לפאנל, בחירת ערוץ ושם דובר, תמלול, והתמלול בפאנל Text"><source src="media/guide/add-clips.mp4" type="video/mp4"></video></div>
   </div>
 </div></section>
 
 <section id="install"><div class="wrap">
   <h2>התקנה</h2>
-  <p class="sub">כמה דקות, בלי להתקין שום תוכנה נוספת.</p>
+  <p class="sub">כמה דקות, בלי להתקין שום תוכנה נוספת. ההסבר המלא, כולל חיבור שירותים, ערוצי אודיו ופתרון תקלות, <a href="/guide">במדריך השימוש</a>.</p>
   <div class="tabs" role="tablist"><button id="t-mac" class="on" role="tab">Mac</button><button id="t-win" role="tab">Windows</button></div>
 
   <div id="p-mac">
@@ -203,8 +203,8 @@ footer .credits{direction:ltr;text-align:right}
       <li><div><b>לאשר הפעלה בפעם הראשונה</b><p>הפאנל מפעיל ברקע תוכנת עזר קטנה, שעולה רק כשהפאנל פתוח ונסגרת לבד.</p>
         <ul><li>אם פרמייר שואל אם להפעיל אותה: לאשר ולסמן שיזכור.</li><li>אם macOS חוסם אותה: <span class="menu">System Settings → Privacy &amp; Security</span>, לגלול למטה וללחוץ <span class="ui">Open Anyway</span>.</li></ul>
         <p>כשהכול תקין, בראש הפאנל כתוב <span class="ui">מחובר</span>.</p></div></li>
-      <li><div><b>לבחור תיקיית עבודה ושירות תמלול</b><p>ב<span class="ui">הגדרות</span>: בלשונית <span class="ui">תיקיות וקבצים</span> לבחור תיקייה, ובלשונית <span class="ui">שירותי תמלול</span> להדביק מפתח API או להוריד מודל מקומי. המפתחות נשמרים ב-Keychain של המק.</p></div></li>
-      <li><div><b>לגרור קליפים ולתמלל</b><p>לגרור קליפים מפאנל הפרויקט לפאנל וללחוץ <span class="ui">התחל תמלול</span>. אם הקבצים על כונן חיצוני, macOS ישאל פעם אחת אם לאפשר גישה.</p></div></li>
+      <li><div><b>לבחור תיקיית עבודה ושירות תמלול</b><p>ב<span class="ui">הגדרות</span>: בלשונית <span class="ui">קבצים</span> לבחור תיקייה, ובלשונית <span class="ui">שירותים</span> להדביק מפתח API או להוריד מודל מקומי. המפתחות נשמרים ב-Keychain של המק.</p></div></li>
+      <li><div><b>לגרור קליפים ולתמלל</b><p>לגרור קליפים מפאנל הפרויקט לפאנל וללחוץ <span class="ui">תמלול</span>. אם הקבצים על כונן חיצוני, macOS ישאל פעם אחת אם לאפשר גישה.</p></div></li>
     </ol>
   </div>
 
@@ -217,8 +217,8 @@ footer .credits{direction:ltr;text-align:right}
       <li><div><b>לאשר הפעלה בפעם הראשונה</b><p>הפאנל מפעיל ברקע תוכנת עזר קטנה (<span class="path">PremiereTranscriberHelper.exe</span>), שלא פותחת חלון ונסגרת לבד.</p>
         <ul><li>אם פרמייר שואל אם להפעיל אותה: לאשר ולסמן שיזכור.</li><li>אם מופיע מסך כחול <span class="menu">Windows protected your PC</span>: ללחוץ <span class="menu">More info</span> ואז <span class="menu">Run anyway</span>.</li><li>אם אנטי-וירוס חוסם אותה: לאשר אותה בתוכנה.</li></ul>
         <p>כשהכול תקין, בראש הפאנל כתוב <span class="ui">מחובר</span>.</p></div></li>
-      <li><div><b>לבחור תיקיית עבודה ושירות תמלול</b><p>ב<span class="ui">הגדרות</span>: בלשונית <span class="ui">תיקיות וקבצים</span> לבחור תיקייה, ובלשונית <span class="ui">שירותי תמלול</span> להדביק מפתח API או להוריד מודל מקומי. המפתחות נשמרים במנהל האישורים של Windows.</p></div></li>
-      <li><div><b>לגרור קליפים ולתמלל</b><p>לגרור קליפים מפאנל הפרויקט לפאנל וללחוץ <span class="ui">התחל תמלול</span>.</p></div></li>
+      <li><div><b>לבחור תיקיית עבודה ושירות תמלול</b><p>ב<span class="ui">הגדרות</span>: בלשונית <span class="ui">קבצים</span> לבחור תיקייה, ובלשונית <span class="ui">שירותים</span> להדביק מפתח API או להוריד מודל מקומי. המפתחות נשמרים במנהל האישורים של Windows.</p></div></li>
+      <li><div><b>לגרור קליפים ולתמלל</b><p>לגרור קליפים מפאנל הפרויקט לפאנל וללחוץ <span class="ui">תמלול</span>.</p></div></li>
     </ol>
   </div>
 </div></section>

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מדריך שימוש · Premiere Hebrew Transcriber</title>
+<meta name="description" content="המדריך המלא ל-Premiere Hebrew Transcriber: התקנה, חיבור שירות תמלול, תמלול קליפים, ערוצי אודיו ושמות דוברים, ופתרון תקלות.">
+<meta property="og:title" content="מדריך שימוש · Premiere Hebrew Transcriber">
+<meta property="og:description" content="התקנה, הגדרה ותמלול חומרי גלם בעברית ישירות לפאנל Text של פרמייר.">
+<meta property="og:image" content="https://transcriber.brener.info/media/poster.jpg">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<script data-goatcounter="https://heb-transcriber.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+:root{
+  --bg:#0c0e12; --bg2:#13161c; --card:#171b22; --line:#262b35; --fg:#eef1f5; --muted:#9aa3b2; --dim:#6b7383;
+  --accent:#2f7cf6; --accent-hi:#4b8ff8; --accent-soft:#16233b; --warn:#f2bf5b;
+  --font:"Heebo",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace; --r:12px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.75}
+a{color:var(--accent-hi);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;height:60px;max-width:960px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);font-weight:700;font-size:16px;direction:ltr}
+.brand img{width:30px;height:30px}
+.brand:hover{text-decoration:none}
+header .back{margin-inline-start:auto;font-size:15px;color:var(--muted)}
+h1{font-size:40px;line-height:1.2;margin:56px 0 .6rem;font-weight:700}
+.lead{color:var(--muted);font-size:18px;margin:0 0 1.6rem}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 22px;margin:0 0 12px}
+.toc b{display:block;font-weight:500;margin-bottom:4px}
+.toc ol{margin:0;padding-inline-start:20px;columns:2;column-gap:32px;font-size:16px}
+.toc li{break-inside:avoid}
+.print{font-size:14px;color:var(--dim);margin:0 0 8px}
+.print a{cursor:pointer}
+section{padding-top:44px}
+h2{font-size:27px;margin:0 0 .5rem;font-weight:700}
+h3{font-size:19px;margin:1.6rem 0 .3rem;font-weight:500}
+p{margin:0 0 .8rem}
+.muted{color:var(--muted)}
+ul.list,ol.list{margin:0 0 1rem;padding-inline-start:22px}
+ul.list li,ol.list li{margin-bottom:.35rem}
+ol.steps{list-style:none;counter-reset:s;margin:.6rem 0 1rem;padding:0;display:grid;gap:12px}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px}
+ol.steps>li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent-hi);font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;font-weight:500}
+.steps p{margin:.2rem 0 0;color:var(--muted);font-size:15.5px}
+.ui{color:var(--fg);font-weight:500}
+.menu{direction:ltr;unicode-bidi:isolate;white-space:nowrap;color:var(--fg);font-weight:500}
+code,.path{font-family:var(--mono);font-size:13.5px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.os{display:inline-block;font-size:12.5px;font-weight:500;color:var(--accent-hi);background:var(--accent-soft);border-radius:999px;padding:0 9px;margin-inline-end:6px;direction:ltr}
+.note{background:var(--bg2);border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:15.5px;color:var(--muted);margin:.8rem 0 1rem}
+.note.warn{border-inline-start-color:var(--warn)}
+.note b{color:var(--fg);font-weight:500}
+.table{overflow-x:auto;margin:.6rem 0 1rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:15px}
+th,td{padding:9px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;background:var(--bg2)}
+tr:last-child td{border-bottom:0}
+dl.faq{margin:.4rem 0 0}
+dl.faq dt{font-weight:500;margin-top:1rem}
+dl.faq dd{margin:.2rem 0 0;color:var(--muted);font-size:15.5px}
+.shot{margin:1rem 0 1.2rem;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.shot img,.shot video{display:block;width:100%;height:auto}
+.shot.narrow{max-width:600px;margin-inline:auto}
+.shot.todo{border:1px dashed #3a4252;background:repeating-linear-gradient(135deg,var(--bg2) 0 12px,#151920 12px 24px);color:var(--dim);font-size:14px;padding:26px 18px;text-align:center}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;color:var(--dim);font-size:14px}
+@media (max-width:760px){
+  h1{font-size:31px;margin-top:36px}
+  h2{font-size:23px}
+  .toc ol{columns:1}
+  .brand{font-size:14px;white-space:nowrap}
+  header .back{font-size:14px;white-space:nowrap}
+  th,td{padding:8px 10px}
+  .menu{white-space:normal}
+}
+@media print{
+  :root{--bg:#fff;--bg2:#f4f5f7;--card:#fff;--line:#d5d9e0;--fg:#111;--muted:#444;--dim:#666;--accent-soft:#e8f0fe;--accent-hi:#1a5fd0;color-scheme:light}
+  header .back,.print,.shot.todo,footer a[href="/support-me"]{display:none}
+  section{padding-top:24px;break-inside:auto}
+  ol.steps>li,.note,table{break-inside:avoid}
+  a{color:var(--fg)}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/"><img src="/img/logo.svg" alt="">Premiere Hebrew Transcriber</a>
+  <a class="back" href="/">לאתר התוסף</a>
+</div></header>
+
+<main class="wrap">
+  <h1>מדריך שימוש</h1>
+  <p class="lead">כל מה שצריך כדי להתקין את הפאנל, לחבר שירות תמלול ולתמלל חומרי גלם בעברית ישירות לפאנל Text של פרמייר.</p>
+
+  <nav class="toc" aria-label="תוכן העניינים"><b>במדריך</b><ol>
+    <li><a href="#install">התקנה</a></li>
+    <li><a href="#setup">הגדרה ראשונה</a></li>
+    <li><a href="#services">שירותי תמלול</a></li>
+    <li><a href="#transcribe">תמלול קליפים</a></li>
+    <li><a href="#channels">ערוצי אודיו ושמות דוברים</a></li>
+    <li><a href="#text-panel">התמלול בפאנל Text</a></li>
+    <li><a href="#settings">ההגדרות</a></li>
+    <li><a href="#files">קבצים ותיקיות</a></li>
+    <li><a href="#update">עדכון לגרסה חדשה</a></li>
+    <li><a href="#troubleshooting">פתרון תקלות</a></li>
+  </ol></nav>
+  <p class="print">רוצה עותק להדפסה? <a id="print">שמירה כ-PDF</a></p>
+
+  <!-- 1 -->
+  <section id="install">
+    <h2>התקנה</h2>
+    <p class="muted">צריך מק עם מעבד Apple (M1 ומעלה) או Windows 10/11 ב-64 ביט, ו-Premiere Pro 25.6 ומעלה. לתמלול מקומי צריך גם מקום פנוי למודל: 1.6GB או 3.1GB.</p>
+    <ol class="steps">
+      <li><div><b>להוריד את הקובץ ולסגור את פרמייר</b><p>הכפתור <a href="/">בדף הראשי</a> מוריד את הגרסה למערכת שלך: <code>PremiereTranscriber-mac.ccx</code> או <code>PremiereTranscriber-win.ccx</code>.</p></div></li>
+      <li><div><b>לפתוח את הקובץ בלחיצה כפולה</b><p>Creative Cloud יפתח חלון התקנה. אם מופיעה אזהרה שהתוסף לא מגיע מ-Adobe, זה צפוי ואפשר לאשר.</p></div></li>
+      <li><div><b>לפתוח את הפאנל בפרמייר</b><p>בתפריט <span class="menu">Window → UXP Plugins → Premiere Hebrew Transcriber</span>. כדאי לעגן אותו ליד פאנל הפרויקט ולשמור את ה-Workspace, כדי שייפתח שם גם בפעם הבאה.</p></div></li>
+      <li><div><b>לאשר את תוכנת העזר בפעם הראשונה</b><p>הפאנל מפעיל ברקע תוכנת עזר קטנה שעושה את העבודה הכבדה. היא עולה רק כשהפאנל פתוח, לא פותחת חלון ונסגרת לבד. אם פרמייר שואל אם להפעיל אותה: לאשר ולסמן שיזכור.</p>
+        <p><span class="os">Mac</span>אם macOS חוסם אותה: <span class="menu">System Settings → Privacy &amp; Security</span>, לגלול למטה וללחוץ <span class="menu">Open Anyway</span>.</p>
+        <p><span class="os">Windows</span>אם מופיע מסך כחול <span class="menu">Windows protected your PC</span>: ללחוץ <span class="menu">More info</span> ואז <span class="menu">Run anyway</span>. אם אנטי-וירוס חוסם את <code>PremiereTranscriberHelper.exe</code>, צריך לאשר אותה בתוכנה.</p></div></li>
+      <li><div><b>לוודא שכתוב "מחובר"</b><p>בראש הפאנל מופיע <span class="ui">מחובר</span> כשהכול תקין. אם כתוב <span class="ui">לא מחובר</span>, ראו <a href="#troubleshooting">פתרון תקלות</a>.</p></div></li>
+    </ol>
+    <figure class="shot narrow"><img src="/media/guide/panel.png" width="847" height="686" alt="הפאנל בפרמייר: מחובר, כפתורי הוספת קליפים ותמלל מהטיימליין, בחירת שירות ושפה, וכפתור תמלול" loading="lazy"></figure>
+  </section>
+
+  <!-- 2 -->
+  <section id="setup">
+    <h2>הגדרה ראשונה</h2>
+    <p>לפני התמלול הראשון צריך שני דברים: תיקיית עבודה ושירות תמלול. ההגדרות נפתחות מגלגל השיניים בראש הפאנל.</p>
+    <ol class="steps">
+      <li><div><b>לבחור תיקיית עבודה</b><p>בלשונית <span class="ui">קבצים</span>, ללחוץ <span class="ui">בחירת תיקייה</span>. בתיקייה הזו נשמרים קובצי האודיו והתמלול של כל קליפ. כדאי לבחור כונן עם מקום פנוי. עד שבוחרים תיקייה, הפאנל מציג הודעה ולא מאפשר לתמלל.</p></div></li>
+      <li><div><b>לחבר שירות תמלול</b><p>בלשונית <span class="ui">שירותים</span>: להדביק מפתח API של HappyScribe או ElevenLabs, או להוריד מודל מקומי של ivrit.ai. אפשר לחבר יותר משירות אחד ולבחור ביניהם לפני כל תמלול. בסעיף הבא יש השוואה ביניהם.</p></div></li>
+    </ol>
+    <figure class="shot narrow"><img src="/media/guide/services.png" width="881" height="781" alt="לשונית שירותים בהגדרות: מודלים מקומיים של ivrit.ai, HappyScribe ו-ElevenLabs, עם קצב התמלול ומספר הקליפים במקביל" loading="lazy"></figure>
+  </section>
+
+  <!-- 3 -->
+  <section id="services">
+    <h2>שירותי תמלול</h2>
+    <div class="table"><table>
+      <thead><tr><th></th><th>HappyScribe</th><th>ElevenLabs</th><th>ivrit.ai · מקומי</th></tr></thead>
+      <tbody>
+        <tr><td>מחיר</td><td>בתשלום, לפי דקות אודיו</td><td>בתשלום, לפי דקות אודיו</td><td>חינם</td></tr>
+        <tr><td>איפה רץ</td><td>בענן</td><td>בענן</td><td>במחשב שלך</td></tr>
+        <tr><td>זיהוי דוברים</td><td>כן</td><td>כן</td><td>רק לפי ערוץ, כשלכל דובר יש מיקרופון משלו</td></tr>
+        <tr><td>יתרה בפאנל</td><td>לא, רק באתר שלהם</td><td>כן, כמה קרדיט נשאר</td><td>לא רלוונטי</td></tr>
+      </tbody>
+    </table></div>
+    <p>ליד כל שירות בלשונית <span class="ui">שירותים</span> מופיעים שני דברים:</p>
+    <ul class="list">
+      <li><b>הקצב</b>, למשל <span class="ui">פי 15</span>: דקת אודיו מתומללת בערך ב-4 שניות. הקצב מופיע אחרי התמלול הראשון בשירות, ומתעדכן לפי התמלולים שלך.</li>
+      <li><b>כמה קליפים מתומללים במקביל</b>, למשל <span class="ui">×4</span>. יותר קליפים במקביל מסיימים תור ארוך מהר יותר. במודל המקומי המספר נמוך יותר, כי כל קליפ מעמיס על המחשב עצמו.</li>
+    </ul>
+    <p class="muted">בשירותי הענן האודיו נשלח רק לשירות שבחרת. מפתחות ה-API נשמרים ב-Keychain של המק או במנהל האישורים של Windows, ולא בקובץ פתוח.</p>
+
+    <h3>HappyScribe</h3>
+    <p>יוצרים מפתח API בהגדרות החשבון באתר של HappyScribe, ומדביקים אותו בלשונית <span class="ui">שירותים</span> (<span class="ui">הוספת מפתח API</span>, ואז <span class="ui">שמירה</span>). הפאנל בודק את המפתח לפני שהוא שומר אותו. אם מופיע <span class="ui">המפתח תקין אבל לא נמצא workspace</span>, צריך ליצור workspace בחשבון ב-HappyScribe.</p>
+
+    <h3>ElevenLabs</h3>
+    <p>יוצרים מפתח API בחשבון ב-ElevenLabs. אם מגבילים את ההרשאות של המפתח, צריך לאפשר לו <span class="menu">Speech to Text</span>, אחרת הפאנל יגיד שאין לו הרשאה. אחרי השמירה הפאנל מראה כמה קרדיט נשאר ומתי הוא מתחדש.</p>
+
+    <h3>ivrit.ai · מקומי</h3>
+    <p>מודל עברית חינמי שרץ במחשב שלך, כך שהאודיו לא יוצא ממנו. בלשונית <span class="ui">שירותים</span> בוחרים תיקייה למודלים ולוחצים <span class="ui">הורדה</span>. ההורדה מ-Hugging Face, בלי חשבון. אם היא נקטעת, אפשר ללחוץ שוב והיא ממשיכה מאיפה שעצרה. יש שני מודלים:</p>
+    <ul class="list">
+      <li><b>Turbo</b> (1.6GB): מהיר. מתאים לרוב העבודה.</li>
+      <li><b>Large</b> (3.1GB): מדויק יותר, ואיטי יותר.</li>
+    </ul>
+    <p><span class="os">Mac</span>התמלול רץ על המעבד הגרפי של Apple (Metal).</p>
+    <p><span class="os">Windows</span>התמלול רץ על כרטיס המסך דרך Vulkan: NVIDIA, AMD או Intel. אם אין כרטיס מתאים או דרייבר, הוא עובר לבד למעבד, ואז הוא איטי יותר. בהגדרות מופיע שם כרטיס המסך, ואפשר לכבות את <span class="ui">תמלול בכרטיס המסך (Vulkan)</span> אם יש בעיה.</p>
+    <div class="note">כשיוצא מודל חדש, ליד המודל מופיע <span class="ui">גרסה חדשה</span> עם כפתור <span class="ui">עדכון</span>. הגרסה הקודמת נשארת עד שמסירים אותה.</div>
+  </section>
+
+  <!-- 4 -->
+  <section id="transcribe">
+    <h2>תמלול קליפים</h2>
+    <h3>מוסיפים קליפים לתור</h3>
+    <p>יש שלוש דרכים:</p>
+    <ul class="list">
+      <li><span class="ui">הוספת קליפים</span>: מוסיף את מה שמסומן בפאנל הפרויקט או בטיימליין. אם לא מסומן כלום, נפתחת רשימה של הקליפים בפרויקט. אפשר לסמן בה הכול, או רק קליפים בלי תמלול.</li>
+      <li><span class="ui">תמלל מהטיימליין</span>: כל הקליפים בטיימליין הפתוח. בוחרים מאילו טראקים לקחת ומאילו ערוצי אודיו.</li>
+      <li>גרירה: גוררים קליפים מפאנל הפרויקט או מהטיימליין אל האזור <span class="ui">גרור לפה קליפים</span>.</li>
+    </ul>
+    <p>הפאנל מדלג לבד על קליפים בלי אודיו ועל קליפים שכבר יש להם תמלול. קליפים שקטים לגמרי לא נשלחים לתמלול, כך שלא משלמים עליהם.</p>
+    <figure class="shot"><video autoplay muted loop playsinline preload="metadata" poster="/media/guide/add-clips.jpg" width="1280" height="906" aria-label="הוספת קליפים מפאנל הפרויקט, בחירת ערוץ ושם דובר, תמלול, והתמלול בפאנל Text"><source src="/media/guide/add-clips.mp4" type="video/mp4"></video></figure>
+
+    <h3>בוחרים איך לתמלל</h3>
+    <ul class="list">
+      <li><b>שירות תמלול</b>: אחד מהשירותים שחיברת.</li>
+      <li><b>שפת הדיבור</b>: עברית או אנגלית.</li>
+      <li><b>ייבוא אוטומטי</b>: כל תמלול נכנס לקליפ שלו ברגע שהוא מוכן. בלי האפשרות הזו, לוחצים <span class="ui">ייבא</span> בשורה של כל קליפ.</li>
+      <li><b>גם מתומללים</b>: מתמלל שוב גם קליפים שכבר יש להם תמלול. הפאנל לא דורס את התמלול הקיים. הקובץ החדש נשמר בתיקיית העבודה, ואפשר לייבא אותו ידנית (ראו <a href="#troubleshooting">פתרון תקלות</a>).</li>
+    </ul>
+
+    <h3>לוחצים "תמלול"</h3>
+    <p>כל קליפ בתור עובר כמה שלבים: ניתוח ערוצים, חילוץ הערוץ, העלאה (בשירותי ענן), תמלול, דיוק תזמונים וייבוא. בסוף מופיע <span class="ui">הושלם ויובא</span>. בתחתית הפאנל רואים כמה קליפים הסתיימו, את המשך הכולל ואת הזמן שנשאר בערך. הערכת הזמן מופיעה אחרי התמלול הראשון בכל שירות.</p>
+    <ul class="list">
+      <li><span class="ui">עצירה</span> עוצרת את התור. קליפים שכבר הסתיימו נשארים.</li>
+      <li><span class="ui">ניקוי</span> מסיר מהתור קליפים שהסתיימו או ממתינים. הקבצים לא נמחקים.</li>
+      <li><span class="ui">הסר</span> בשורה של קליפ מסיר רק אותו מהתור.</li>
+      <li><span class="ui">פתח תיקייה</span> בשורה של קליפ פותח את התיקייה עם קובץ התמלול שלו.</li>
+    </ul>
+  </section>
+
+  <!-- 5 -->
+  <section id="channels">
+    <h2>ערוצי אודיו ושמות דוברים</h2>
+    <p>בצילום עם כמה מיקרופונים, הפאנל בודק את הערוצים של כל קליפ ובוחר לבד את הערוץ הנקי: מיקרופון צמוד ולא מיקרופון המצלמה. כשיש כמה מיקרופונים צמודים, הוא מציע את כולם. הוא גם מזהה ערוצים כפולים, למשל <span class="ui">זהה לערוץ 3</span>. מה שנבחר מופיע בשורה של הקליפ.</p>
+    <p>כדי לשנות, לוחצים על כפתור הערוצים בשורה של הקליפ. נפתחת רשימה של הערוצים, עם עוצמת הדיבור בכל אחד וסוג המיקרופון שזוהה. אפשר:</p>
+    <ul class="list">
+      <li><b>להדליק ולכבות ערוצים.</b> כשמדליקים יותר מערוץ אחד, הפאנל מערבב אותם לערוץ אחד (<span class="ui">מיקס</span>), כך שמשלמים על הקליפ פעם אחת בלבד. כל דובר מזוהה לפי הערוץ שבו הוא הכי חזק.</li>
+      <li><b>לתת שם דובר לכל ערוץ</b>, למשל שם המרואיין ו"מראיין". השמות יופיעו בתמלול במקום שם כללי כמו "דובר".</li>
+      <li><b>ללחוץ <span class="ui">החל על כל הקליפים עם אותם ערוצים</span></b>, כדי שאותה בחירה ואותם שמות יחולו על כל הקליפים בתור עם אותו מבנה ערוצים. שימושי כשמצלמים יום שלם עם אותו סידור מיקרופונים.</li>
+    </ul>
+    <p class="muted">מתחת לרשימה כתוב על כמה זמן יהיה החיוב, ובתחתית הפאנל כמה זמן התור ייקח בערך.</p>
+    <figure class="shot narrow"><img src="/media/guide/channels.png" width="1170" height="1237" alt="בחירת ערוצים לקליפ: ערוץ 2 מיקרופון צמוד וערוץ 3 מיקרופון מצלמה דלוקים, עם שמות דוברים, ומיקס לערוץ אחד" loading="lazy"></figure>
+  </section>
+
+  <!-- 6 -->
+  <section id="text-panel">
+    <h2>התמלול בפאנל Text</h2>
+    <p>התמלול נכנס לתוך הקליפ עצמו, כמו תמלול שפרמייר עושה בעצמו. פותחים את הקליפ במוניטור המקור ואת <span class="menu">Window → Text</span>, בלשונית <span class="menu">Transcript</span>. משם עובדים כרגיל: מחפשים מילה, מסמנים טקסט כדי לסמן In ו-Out, ומכניסים לטיימליין.</p>
+    <ul class="list">
+      <li>כל פסקה בתמלול היא סגמנט עם שם דובר ותזמון. ב<a href="#settings">הגדרות</a> אפשר לקבוע כמה ארוך יכול להיות סגמנט.</li>
+      <li>כדי לשנות שם של דובר: לוחצים על <span class="menu">•••</span> ליד השם ובוחרים <span class="menu">Edit speaker names</span>. השינוי חל על כל הסגמנטים של אותו דובר. אפשר גם לתת שמות לערוצים לפני התמלול (ראו <a href="#channels">ערוצי אודיו ושמות דוברים</a>).</li>
+    </ul>
+    <figure class="shot"><video autoplay muted loop playsinline preload="metadata" poster="/media/guide/speakers.jpg" width="1280" height="860" aria-label="שינוי שמות דוברים וחיפוש מילה בתמלול בעברית בפאנל Text של פרמייר"><source src="/media/guide/speakers.mp4" type="video/mp4"></video></figure>
+  </section>
+
+  <!-- 7 -->
+  <section id="settings">
+    <h2>ההגדרות</h2>
+    <p>ההגדרות נפתחות מגלגל השיניים בראש הפאנל, ויש בהן ארבע לשוניות:</p>
+    <div class="table"><table>
+      <tbody>
+        <tr><td><b>שירותים</b></td><td>מפתחות API, מודלים מקומיים, תמלול בכרטיס המסך, וכמה קליפים מתומללים במקביל.</td></tr>
+        <tr><td><b>אפשרויות</b></td><td><span class="ui">אורך מקסימלי לסגמנט</span>: האורך המקסימלי של שורה בפאנל Text, בין 3 ל-600 שניות (ברירת המחדל: 20).<br><span class="ui">דיוק תזמונים לפי האודיו</span>: מזיז את גבולות המילים לשקט האמיתי באודיו, כדי שחיתוך לפי טקסט ייפול במקום הנכון.<br><span class="ui">הסברים במעבר עכבר</span> ו<span class="ui">שפת הממשק</span>: עברית או English.</td></tr>
+        <tr><td><b>קבצים</b></td><td>תיקיית העבודה, ומה לעשות בקבצים אחרי ייבוא (ראו <a href="#files">קבצים ותיקיות</a>).</td></tr>
+        <tr><td><b>אודות</b></td><td>הגרסה המותקנת, יצירת קשר, קובץ היומן ודף התמיכה.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 8 -->
+  <section id="files">
+    <h2>קבצים ותיקיות</h2>
+    <p>כל קליפ נשמר בתיקייה משלו: <span class="path">תיקיית עבודה / שם הפרויקט / שם הקליפ</span>. בתיקייה יש את קובץ האודיו שנשלח לתמלול ואת קובץ התמלול.</p>
+    <p>בלשונית <span class="ui">קבצים</span> בוחרים מה קורה אחרי ייבוא מוצלח:</p>
+    <ul class="list">
+      <li><span class="ui">לשמור הכל</span>: שום קובץ לא נמחק.</li>
+      <li><span class="ui">למחוק אודיו</span> (מומלץ): קובץ האודיו הוא רוב הנפח. קובץ התמלול נשאר, אז אפשר לייבא אותו שוב.</li>
+      <li><span class="ui">למחוק הכל</span>: כל קובצי העבודה של הקליפ נמחקים, ולא יישאר קובץ לייבוא חוזר.</li>
+    </ul>
+    <p>הפאנל מוחק רק אחרי ייבוא מוצלח. קליפים שמחכים לייבוא ידני לא נמחקים. <span class="ui">ניקוי עכשיו</span> מוחק את קובצי האודיו בכל התיקיות שכבר יש בהן תמלול.</p>
+    <div class="note warn">המחיקה סופית, לא דרך הפח. לכן הפאנל מבקש ללחוץ פעמיים כדי לאשר.</div>
+  </section>
+
+  <!-- 9 -->
+  <section id="update">
+    <h2>עדכון לגרסה חדשה</h2>
+    <p>כשיוצאת גרסה חדשה, בהגדרות מופיע <span class="ui">גרסה X זמינה</span>, עם קישור לאתר. מורידים את הקובץ החדש ופותחים אותו בלחיצה כפולה, בדיוק כמו בהתקנה. Creative Cloud מחליף את הגרסה הקיימת, וההגדרות, המפתחות והמודלים נשמרים.</p>
+    <p class="muted">אם התור באמצע עבודה, תוכנת העזר מסיימת את מה שכבר התחיל ורק אז מתעדכנת.</p>
+  </section>
+
+  <!-- 10 -->
+  <section id="troubleshooting">
+    <h2>פתרון תקלות</h2>
+    <dl class="faq">
+      <dt>בראש הפאנל כתוב "לא מחובר"</dt>
+      <dd>מערכת ההפעלה או אנטי-וירוס חסמו את תוכנת העזר. חוזרים לשלב 4 ב<a href="#install">התקנה</a>, ואז סוגרים ופותחים את הפאנל. אם זה לא עוזר, שולחים את קובץ היומן (למטה).</dd>
+
+      <dt>לקליפ כבר יש תמלול, ואני רוצה לתמלל שוב</dt>
+      <dd>מסמנים <span class="ui">גם מתומללים</span> ומתמללים. הפאנל לא דורס תמלול קיים, ולכן הקליפ מסתיים ב<span class="ui">מוכן לייבוא ידני</span>. לוחצים <span class="ui">פתח תיקייה</span>, ובפאנל Text בוחרים <span class="menu">… → Import Transcript</span> ואת הקובץ מהתיקייה. אפשר לבטל את הייבוא עם <span class="menu">Cmd+Z</span> או <span class="menu">Ctrl+Z</span>.</dd>
+
+      <dt><span class="os">Mac</span>"macOS חסם גישה לקובץ האודיו"</dt>
+      <dd>הקבצים על כונן חיצוני או בתיקייה מוגנת. ב-<span class="menu">System Settings → Privacy &amp; Security → Files and Folders</span> מאשרים גישה לכונן, ומנסים שוב.</dd>
+
+      <dt>"קובץ המדיה לא מגיב" או "התיקייה לא נמצאה"</dt>
+      <dd>הכונן או השרת שעליו החומר לא מחובר. מחברים אותו ומנסים שוב.</dd>
+
+      <dt>"חסר מפתח API" או "דחה את מפתח ה-API"</dt>
+      <dd>מדביקים מפתח חדש בלשונית <span class="ui">שירותים</span>. ב-ElevenLabs צריך לוודא שלמפתח יש הרשאה ל-<span class="menu">Speech to Text</span>.</dd>
+
+      <dt>"אין מספיק קרדיט"</dt>
+      <dd>צריך להוסיף קרדיט בחשבון בשירות. ב-ElevenLabs היתרה מופיעה בפאנל, וב-HappyScribe רק באתר שלהם.</dd>
+
+      <dt>"התמלול נקטע באמצע"</dt>
+      <dd>ייתכן שהשירות כבר חייב על הקובץ. כדאי לבדוק בחשבון בשירות לפני שמנסים שוב.</dd>
+
+      <dt>"המודל לא הותקן" או "צריך להוריד מודל"</dt>
+      <dd>בלשונית <span class="ui">שירותים</span> מורידים את המודל. אם ההורדה נכשלה, לוחצים שוב והיא ממשיכה מאיפה שנעצרה. אם כתוב <span class="ui">אין מספיק מקום פנוי בכונן</span>, בוחרים תיקיית מודלים בכונן אחר.</dd>
+
+      <dt><span class="os">Windows</span>התמלול המקומי איטי</dt>
+      <dd>בלשונית <span class="ui">שירותים</span> כתוב אם התמלול רץ על כרטיס המסך או על המעבד, ולמה. אם כתוב <span class="ui">לא נמצא דרייבר Vulkan</span>, מעדכנים את הדרייבר של כרטיס המסך מהאתר של היצרן.</dd>
+
+      <dt>מה לשלוח אם משהו לא עובד?</dt>
+      <dd>צילום מסך של הפאנל, גרסת המערכת, ואת קובץ היומן. בלשונית <span class="ui">אודות</span> יש כפתור שפותח את התיקייה שלו. הוא נמצא כאן:<br>
+        <span class="os">Mac</span><span class="path">~/Library/Logs/premiere-transcriber.log</span><br>
+        <span class="os">Windows</span><span class="path">%LOCALAPPDATA%\Premiere Transcriber\helper.log</span><br>
+        ושולחים ל-<a href="mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber">studio@brener.info</a>.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 אריאל ברנר · הערות והצעות: <a href="mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber">studio@brener.info</a> · <a href="/support-me">אהבת את הכלי? אפשר לפנק בכל סכום ♥</a></div></footer>
+
+<script>
+document.getElementById("print").addEventListener("click", function () {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "guide-print", title: "מדריך: שמירה כ-PDF", event: true }); } catch (e) {}
+  window.print();
+});
+if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  Array.prototype.forEach.call(document.querySelectorAll(".shot video"), function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+}
+</script>
+</body>
+</html>
