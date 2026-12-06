@@ -139,8 +139,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
   function $(id) { return document.getElementById(id); }
   var type = $("type"), bug = $("bug"), status = $("status"), send = $("send");
 
-  try { var t = new URLSearchParams(location.search).get("type"); if (t && TYPES[t]) type.value = t; } catch (e) {}
+  // Links from the plugin can preselect: ?type=bug&version=0.6.38&os=mac
+  var q = {}; try { q = Object.fromEntries(new URLSearchParams(location.search)); } catch (e) {}
+  if (q.type && TYPES[q.type]) type.value = q.type;
   if (/Win/i.test(navigator.platform || navigator.userAgent)) $("os").value = "Windows";
+  if (/^mac$/i.test(q.os || "")) $("os").value = "Mac";
+  if (/^win(dows)?$/i.test(q.os || "")) $("os").value = "Windows";
+  if (/^v?\d+(\.\d+){1,3}$/.test(q.version || "")) $("version").value = q.version.replace(/^v/, "");
   function syncBug() { bug.hidden = type.value !== "bug"; }
   type.addEventListener("change", syncBug); syncBug();
 

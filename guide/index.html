@@ -50,6 +50,8 @@ ol.steps{list-style:none;counter-reset:s;margin:.6rem 0 1rem;padding:0;display:g
 ol.steps>li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px}
 ol.steps>li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent-hi);font-weight:700;display:flex;align-items:center;justify-content:center}
 .steps b{display:block;font-weight:500}
+.steps .list b{display:inline;font-weight:700}
+.steps .list{margin:.3rem 0 .2rem;color:var(--muted);font-size:15.5px}
 .steps p{margin:.2rem 0 0;color:var(--muted);font-size:15.5px}
 .ui{color:var(--fg);font-weight:500}
 .menu{direction:ltr;unicode-bidi:isolate;white-space:nowrap;color:var(--fg);font-weight:500}
@@ -103,6 +105,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
     <li><a href="#install">התקנה</a></li>
     <li><a href="#setup">הגדרה ראשונה</a></li>
     <li><a href="#services">שירותי תמלול</a></li>
+    <li><a href="#api-keys">מפתח API, צעד אחר צעד</a></li>
     <li><a href="#transcribe">תמלול קליפים</a></li>
     <li><a href="#channels">ערוצי אודיו ושמות דוברים</a></li>
     <li><a href="#text-panel">התמלול בפאנל Text</a></li>
@@ -135,7 +138,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
     <p>לפני התמלול הראשון צריך שני דברים: תיקיית עבודה ושירות תמלול. ההגדרות נפתחות מגלגל השיניים בראש הפאנל.</p>
     <ol class="steps">
       <li><div><b>לבחור תיקיית עבודה</b><p>בלשונית <span class="ui">קבצים</span>, ללחוץ <span class="ui">בחירת תיקייה</span>. בתיקייה הזו נשמרים קובצי האודיו והתמלול של כל קליפ. כדאי לבחור כונן עם מקום פנוי. עד שבוחרים תיקייה, הפאנל מציג הודעה ולא מאפשר לתמלל.</p></div></li>
-      <li><div><b>לחבר שירות תמלול</b><p>בלשונית <span class="ui">שירותים</span>: להדביק מפתח API של HappyScribe או ElevenLabs, או להוריד מודל מקומי של ivrit.ai. אפשר לחבר יותר משירות אחד ולבחור ביניהם לפני כל תמלול. בסעיף הבא יש השוואה ביניהם.</p></div></li>
+      <li><div><b>לחבר שירות תמלול</b><p>בלשונית <span class="ui">שירותים</span>: להדביק מפתח API של ElevenLabs או HappyScribe, או להוריד מודל מקומי של ivrit.ai. אפשר לחבר יותר משירות אחד ולבחור ביניהם לפני כל תמלול. בסעיף הבא יש השוואה ביניהם, ואחריו <a href="#api-keys">הסבר מפורט איך משיגים מפתח API</a>.</p></div></li>
     </ol>
     <figure class="shot narrow"><img src="/media/guide/services.png" width="881" height="781" alt="לשונית שירותים בהגדרות: מודלים מקומיים של ivrit.ai, HappyScribe ו-ElevenLabs, עם קצב התמלול ומספר הקליפים במקביל" loading="lazy"></figure>
   </section>
@@ -167,10 +170,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
       <li><b>הוא מתמלל עד 20 קליפים במקביל</b>, לעומת 10 ב-HappyScribe, כך שתור ארוך מסתיים מהר יותר.</li>
       <li><b>הוא מתמודד היטב עם כמה שפות באותו קליפ.</b> למשל ראיון שמדברים בו עברית ומשלבים משפטים באנגלית.</li>
     </ul>
-    <p>יוצרים מפתח API בחשבון ב-ElevenLabs. אם מגבילים את ההרשאות של המפתח, צריך לאפשר לו <span class="menu">Speech to Text</span>, אחרת הפאנל יגיד שאין לו הרשאה. אחרי השמירה הפאנל מראה כמה קרדיט נשאר ומתי הוא מתחדש.</p>
+    <p>כדי לחבר אותו צריך מפתח API. <a href="#key-elevenlabs">איך משיגים אותו, צעד אחר צעד</a>. אחרי החיבור הפאנל מראה כמה קרדיט נשאר ומתי הוא מתחדש.</p>
 
     <h3>HappyScribe</h3>
-    <p>יוצרים מפתח API בהגדרות החשבון באתר של HappyScribe, ומדביקים אותו בלשונית <span class="ui">שירותים</span> (<span class="ui">הוספת מפתח API</span>, ואז <span class="ui">שמירה</span>). הפאנל בודק את המפתח לפני שהוא שומר אותו. אם מופיע <span class="ui">המפתח תקין אבל לא נמצא workspace</span>, צריך ליצור workspace בחשבון ב-HappyScribe.</p>
+    <p>גם כאן צריך מפתח API. <a href="#key-happyscribe">איך משיגים אותו, צעד אחר צעד</a>.</p>
 
     <h3>ivrit.ai · מקומי</h3>
     <p>מודל עברית חינמי שרץ במחשב שלך, כך שהאודיו לא יוצא ממנו. בלשונית <span class="ui">שירותים</span> בוחרים תיקייה למודלים ולוחצים <span class="ui">הורדה</span>. ההורדה מ-Hugging Face, בלי חשבון. אם היא נקטעת, אפשר ללחוץ שוב והיא ממשיכה מאיפה שעצרה. יש שני מודלים:</p>
@@ -181,6 +184,58 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
     <p><span class="os">Mac</span>התמלול רץ על המעבד הגרפי של Apple (Metal).</p>
     <p><span class="os">Windows</span>התמלול רץ על כרטיס המסך דרך Vulkan: NVIDIA, AMD או Intel. אם אין כרטיס מתאים או דרייבר, הוא עובר לבד למעבד, ואז הוא איטי יותר. בהגדרות מופיע שם כרטיס המסך, ואפשר לכבות את <span class="ui">תמלול בכרטיס המסך (Vulkan)</span> אם יש בעיה.</p>
     <div class="note">כשיוצא מודל חדש, ליד המודל מופיע <span class="ui">גרסה חדשה</span> עם כפתור <span class="ui">עדכון</span>. הגרסה הקודמת נשארת עד שמסירים אותה.</div>
+  </section>
+
+  <!-- 3b -->
+  <section id="api-keys">
+    <h2>מפתח API, צעד אחר צעד</h2>
+    <div class="note"><b>מה זה מפתח API?</b> רצף ארוך של אותיות ומספרים, מעין סיסמה, שהשירות נותן לך. הוא מאפשר לפאנל לשלוח אודיו לתמלול בשם החשבון שלך. התשלום עובר ישירות מהחשבון שלך לשירות. המפתח נשמר רק במחשב שלך, ב-Keychain של המק או במנהל האישורים של Windows. כמו סיסמה, לא שולחים אותו לאף אחד.</div>
+    <p>עושים את זה פעם אחת, וזה לוקח כמה דקות. מספיק שירות אחד, ואנחנו ממליצים על ElevenLabs. יש שלושה שלבים: יוצרים מפתח באתר של השירות, מעתיקים אותו, ומדביקים אותו בפאנל.</p>
+
+    <h3 id="key-elevenlabs">ElevenLabs: יצירת המפתח</h3>
+    <ol class="steps">
+      <li><div><b>פותחים חשבון</b><p>נרשמים ב-<a href="https://elevenlabs.io/app/sign-up" target="_blank" rel="noopener">elevenlabs.io</a> עם מייל או עם חשבון Google. אפשר להתחיל בחשבון החינמי, ולשדרג כשמתמללים הרבה.</p></div></li>
+      <li><div><b>נכנסים לעמוד המפתחות</b><p>אחרי ההתחברות פותחים את <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">עמוד ה-API Keys</a>. אפשר להגיע אליו גם מהתפריט בצד: <span class="menu">Developers → API Keys</span>.</p></div></li>
+      <li><div><b>לוחצים <span class="menu">Create Key</span> ונותנים שם</b><p>השם הוא רק בשבילך, למשל <code>Premiere</code>. אם יש שדה <span class="menu">Expire After</span>, משאירים אותו על <span class="menu">Never</span>. אחרת המפתח יפסיק לעבוד אחרי התאריך שנבחר, והפאנל יפסיק לתמלל.</p></div></li>
+      <li><div><b>מגדירים הרשאות</b><p>כברירת מחדל המפתח מוגבל (<span class="menu">Restrict Key</span>). זה טוב, אבל צריך לפתוח לו את מה שהפאנל צריך:</p>
+        <ul class="list">
+          <li><span class="menu">Speech to Text</span>: לתת גישה. <b>חובה</b>, זה התמלול עצמו.</li>
+          <li><span class="menu">User</span>: לתת הרשאת קריאה (<span class="menu">Read</span>). מומלץ. בלעדיה התמלול עובד, אבל הפאנל לא יוכל להראות כמה קרדיט נשאר.</li>
+        </ul>
+        <p>את כל השאר משאירים בלי גישה.</p></div></li>
+      <li><div><b>מעתיקים את המפתח</b><p>אחרי היצירה מופיע המפתח: רצף ארוך שמתחיל ב-<code>sk_</code>. מעתיקים אותו מיד, עדיף עם כפתור ההעתקה ליד המפתח. ייתכן שהאתר לא יציג אותו שוב. אם הוא אבד, יוצרים מפתח חדש, זה לא עולה כלום.</p></div></li>
+    </ol>
+
+    <h3 id="key-happyscribe">HappyScribe: יצירת המפתח</h3>
+    <ol class="steps">
+      <li><div><b>פותחים חשבון</b><p>נרשמים ב-<a href="https://www.happyscribe.com/users/sign_up" target="_blank" rel="noopener">happyscribe.com</a>.</p></div></li>
+      <li><div><b>נכנסים להגדרות ה-API</b><p>לוחצים על החשבון שלך, ואז <span class="menu">Settings → API</span>.</p></div></li>
+      <li><div><b>מעתיקים את המפתח</b><p>אם עוד אין מפתח, יוצרים אחד בכפתור שבעמוד. מעתיקים אותו עם כפתור ההעתקה.</p></div></li>
+    </ol>
+    <p class="muted">הפאנל צריך גם workspace בחשבון ב-HappyScribe. ברוב החשבונות הוא כבר קיים. אם הפאנל כותב <span class="ui">המפתח תקין אבל לא נמצא workspace</span>, יוצרים workspace באתר של HappyScribe ושומרים שוב.</p>
+
+    <h3 id="key-panel">מדביקים את המפתח בפאנל</h3>
+    <ol class="steps">
+      <li><div><b>פותחים את ההגדרות</b><p>לוחצים על גלגל השיניים בראש הפאנל, ועוברים ללשונית <span class="ui">שירותים</span>.</p></div></li>
+      <li><div><b>לוחצים על סמל המפתח</b><p>בחלק <span class="ui">שירותי ענן</span>, בשורה של השירות, יש סמל של מפתח (<span class="ui">הוספת מפתח API</span>). לוחצים עליו, ונפתח שדה.</p></div></li>
+      <li><div><b>מדביקים ושומרים</b><p>מדביקים את המפתח בשדה <span class="ui">מפתח חדש</span> עם <span class="menu">Cmd+V</span> במק או <span class="menu">Ctrl+V</span> ב-Windows, ולוחצים <span class="ui">שמירה</span>.</p></div></li>
+      <li><div><b>מוודאים שזה עבד</b><p>הפאנל בודק את המפתח מול השירות לפני שהוא שומר אותו. כשהכול תקין מופיע <span class="ui">המפתח נשמר ונבדק</span>, וליד השירות כתוב <span class="ui">מחובר</span>. ב-ElevenLabs מופיע גם כמה קרדיט נשאר. עכשיו אפשר לבחור את השירות בפאנל ולתמלל.</p></div></li>
+    </ol>
+    <figure class="shot narrow"><img src="/media/guide/services.png" width="881" height="781" alt="לשונית שירותים: ליד כל שירות ענן מופיע מחובר, ובצד סמל המפתח" loading="lazy"></figure>
+
+    <h3>אם משהו לא עובד</h3>
+    <dl class="faq">
+      <dt>"דחה את מפתח ה-API"</dt>
+      <dd>כנראה המפתח לא הועתק במלואו, או שנכנס איתו רווח. מעתיקים אותו שוב עם כפתור ההעתקה באתר של השירות, ומדביקים מחדש. אם המפתח נמחק או שפג תוקפו, יוצרים מפתח חדש.</dd>
+      <dt>"למפתח של ElevenLabs אין הרשאה ל-Speech to Text"</dt>
+      <dd>חוזרים ל<a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">עמוד ה-API Keys</a>, עורכים את המפתח ונותנים לו גישה ל-<span class="menu">Speech to Text</span> (שלב 4 למעלה). אין צורך להדביק אותו שוב בפאנל.</dd>
+      <dt>"למפתח אין הרשאה לקרוא את נתוני החשבון"</dt>
+      <dd>התמלול עובד, רק הקרדיט לא מוצג. כדי לתקן, נותנים למפתח הרשאת <span class="menu">Read</span> ל-<span class="menu">User</span>.</dd>
+      <dt>"אין מספיק קרדיט"</dt>
+      <dd>המפתח תקין, אבל נגמר הקרדיט בחשבון. מוסיפים קרדיט או משדרגים מסלול באתר של השירות.</dd>
+      <dt>רוצים להחליף מפתח</dt>
+      <dd>לוחצים שוב על סמל המפתח בשורה של השירות (<span class="ui">החלפת מפתח API</span>), ומדביקים את המפתח החדש.</dd>
+    </dl>
   </section>
 
   <!-- 4 -->
@@ -291,7 +346,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
       <dd>הכונן או השרת שעליו החומר לא מחובר. מחברים אותו ומנסים שוב.</dd>
 
       <dt>"חסר מפתח API" או "דחה את מפתח ה-API"</dt>
-      <dd>מדביקים מפתח חדש בלשונית <span class="ui">שירותים</span>. ב-ElevenLabs צריך לוודא שלמפתח יש הרשאה ל-<span class="menu">Speech to Text</span>.</dd>
+      <dd>מדביקים מפתח חדש בלשונית <span class="ui">שירותים</span>. ב-ElevenLabs צריך לוודא שלמפתח יש הרשאה ל-<span class="menu">Speech to Text</span>. כל הפרטים ב<a href="#api-keys">מפתח API, צעד אחר צעד</a>.</dd>
 
       <dt>"אין מספיק קרדיט"</dt>
       <dd>צריך להוסיף קרדיט בחשבון בשירות. ב-ElevenLabs היתרה מופיעה בפאנל, וב-HappyScribe רק באתר שלהם.</dd>
