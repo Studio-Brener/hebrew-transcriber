@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide · Premiere Hebrew Transcriber</title>
+<meta name="description" content="The full guide to Premiere Hebrew Transcriber: installing, connecting a transcription service, transcribing clips, audio channels and speaker names, and troubleshooting.">
+<meta property="og:title" content="User guide · Premiere Hebrew Transcriber">
+<meta property="og:description" content="Install, set up and transcribe Hebrew footage straight into the Premiere Pro Text panel.">
+<meta property="og:image" content="https://transcriber.brener.info/media/poster.jpg">
+<link rel="alternate" hreflang="he" href="https://transcriber.brener.info/guide">
+<link rel="alternate" hreflang="en" href="https://transcriber.brener.info/en/guide/">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<script data-goatcounter="https://heb-transcriber.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+:root{
+  --bg:#0c0e12; --bg2:#13161c; --card:#171b22; --line:#262b35; --fg:#eef1f5; --muted:#9aa3b2; --dim:#6b7383;
+  --accent:#2f7cf6; --accent-hi:#4b8ff8; --accent-soft:#16233b; --warn:#f2bf5b;
+  --font:"Heebo",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace; --r:12px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.75}
+a{color:var(--accent-hi);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;height:60px;max-width:960px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);font-weight:700;font-size:16px;direction:ltr}
+.brand img{width:30px;height:30px}
+.brand:hover{text-decoration:none}
+header .back{margin-inline-start:auto;font-size:15px;color:var(--muted)}
+h1{font-size:40px;line-height:1.2;margin:56px 0 .6rem;font-weight:700}
+.lead{color:var(--muted);font-size:18px;margin:0 0 1.6rem}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 22px;margin:0 0 12px}
+.toc b{display:block;font-weight:500;margin-bottom:4px}
+.toc ol{margin:0;padding-inline-start:20px;columns:2;column-gap:32px;font-size:16px}
+.toc li{break-inside:avoid}
+.print{font-size:14px;color:var(--dim);margin:0 0 8px}
+.print a{cursor:pointer}
+section{padding-top:44px}
+h2{font-size:27px;margin:0 0 .5rem;font-weight:700}
+h3{font-size:19px;margin:1.6rem 0 .3rem;font-weight:500}
+p{margin:0 0 .8rem}
+.muted{color:var(--muted)}
+ul.list,ol.list{margin:0 0 1rem;padding-inline-start:22px}
+ul.list li,ol.list li{margin-bottom:.35rem}
+ol.steps{list-style:none;counter-reset:s;margin:.6rem 0 1rem;padding:0;display:grid;gap:12px}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px}
+ol.steps>li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent-hi);font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;font-weight:500}
+.steps .list b{display:inline;font-weight:700}
+.steps .list{margin:.3rem 0 .2rem;color:var(--muted);font-size:15.5px}
+.steps p{margin:.2rem 0 0;color:var(--muted);font-size:15.5px}
+.ui{color:var(--fg);font-weight:500}
+.menu{direction:ltr;unicode-bidi:isolate;white-space:nowrap;color:var(--fg);font-weight:500}
+code,.path{font-family:var(--mono);font-size:13.5px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.os{display:inline-block;font-size:12.5px;font-weight:500;color:var(--accent-hi);background:var(--accent-soft);border-radius:999px;padding:0 9px;margin-inline-end:6px;direction:ltr}
+.note{background:var(--bg2);border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:15.5px;color:var(--muted);margin:.8rem 0 1rem}
+.note.warn{border-inline-start-color:var(--warn)}
+.note b{color:var(--fg);font-weight:500}
+.table{overflow-x:auto;margin:.6rem 0 1rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:15px}
+th,td{padding:9px 14px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;background:var(--bg2)}
+tr:last-child td{border-bottom:0}
+dl.faq{margin:.4rem 0 0}
+dl.faq dt{font-weight:500;margin-top:1rem}
+dl.faq dd{margin:.2rem 0 0;color:var(--muted);font-size:15.5px}
+.shot{margin:1rem 0 1.2rem;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.shot img,.shot video{display:block;width:100%;height:auto}
+.shot.narrow{max-width:600px;margin-inline:auto}
+.shot.todo{border:1px dashed #3a4252;background:repeating-linear-gradient(135deg,var(--bg2) 0 12px,#151920 12px 24px);color:var(--dim);font-size:14px;padding:26px 18px;text-align:center}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;color:var(--dim);font-size:14px}
+@media (max-width:760px){
+  h1{font-size:31px;margin-top:36px}
+  h2{font-size:23px}
+  .toc ol{columns:1}
+  .brand{font-size:14px;white-space:nowrap}
+  header .back{font-size:14px;white-space:nowrap}
+  th,td{padding:8px 10px}
+  .menu{white-space:normal}
+}
+.lang{margin-inline-start:8px;font-size:14px;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:3px 12px;white-space:nowrap}
+.lang:hover{border-color:var(--accent);text-decoration:none}
+@media (max-width:480px){
+  header .back{display:none}
+  .lang{margin-inline-start:auto}
+}
+@media print{
+  :root{--bg:#fff;--bg2:#f4f5f7;--card:#fff;--line:#d5d9e0;--fg:#111;--muted:#444;--dim:#666;--accent-soft:#e8f0fe;--accent-hi:#1a5fd0;color-scheme:light}
+  header .back,.lang,.print,.shot.todo,footer a[href="/support-me"]{display:none}
+  section{padding-top:24px;break-inside:auto}
+  ol.steps>li,.note,table{break-inside:avoid}
+  a{color:var(--fg)}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/en/"><img src="/img/logo.svg" alt="">Premiere Hebrew Transcriber</a>
+  <a class="back" href="/en/">Back to the site</a>
+  <a class="lang" href="/guide" hreflang="he" lang="he">עברית</a>
+</div></header>
+
+<main class="wrap">
+  <h1>User guide</h1>
+  <p class="lead">Everything you need to install the panel, connect a transcription service and transcribe Hebrew footage straight into the Premiere Pro Text panel.</p>
+
+  <nav class="toc" aria-label="Contents"><b>In this guide</b><ol>
+    <li><a href="#install">Install</a></li>
+    <li><a href="#setup">First setup</a></li>
+    <li><a href="#services">Transcription services</a></li>
+    <li><a href="#api-keys">API keys, step by step</a></li>
+    <li><a href="#transcribe">Transcribing clips</a></li>
+    <li><a href="#channels">Audio channels and speaker names</a></li>
+    <li><a href="#text-panel">The transcript in the Text panel</a></li>
+    <li><a href="#settings">Settings</a></li>
+    <li><a href="#files">Files and folders</a></li>
+    <li><a href="#update">Updating to a new version</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+  </ol></nav>
+  <p class="print">Want a printable copy? <a id="print">Save as PDF</a></p>
+
+  <div class="note"><b>Switch the panel to English.</b> The panel's interface is in Hebrew by default. Open the settings (the gear at the top of the panel, <span lang="he">הגדרות</span>), go to the <span lang="he">אפשרויות</span> tab, and set <span lang="he">שפת הממשק</span> to English. This guide uses the English names of the buttons. The screenshots and videos show the Hebrew interface.</div>
+
+  <!-- 1 -->
+  <section id="install">
+    <h2>Install</h2>
+    <p class="muted">You need a Mac with Apple silicon (M1 or later) or 64-bit Windows 10/11, and Premiere Pro 25.6 or later. For local transcription you also need free space for the model: 1.6GB or 3.1GB.</p>
+    <ol class="steps">
+      <li><div><b>Download the file and quit Premiere</b><p>The button <a href="/en/">on the main page</a> downloads the version for your system: <code>PremiereTranscriber-mac.ccx</code> or <code>PremiereTranscriber-win.ccx</code>.</p></div></li>
+      <li><div><b>Double-click the file</b><p>Creative Cloud opens an install window. If it warns that the plugin doesn't come from Adobe, that's expected and you can confirm.</p></div></li>
+      <li><div><b>Open the panel in Premiere</b><p>From the menu <span class="menu">Window → UXP Plugins → Premiere Hebrew Transcriber</span>. It's worth docking it next to the Project panel and saving the workspace, so it opens there next time too.</p></div></li>
+      <li><div><b>Allow the helper app the first time</b><p>The panel starts a small helper app in the background that does the heavy lifting. It runs only while the panel is open, opens no window and quits on its own. If Premiere asks whether to run it: allow it and tick the box to remember.</p>
+        <p><span class="os">Mac</span>If macOS blocks it: <span class="menu">System Settings → Privacy &amp; Security</span>, scroll down and click <span class="menu">Open Anyway</span>.</p>
+        <p><span class="os">Windows</span>If a blue <span class="menu">Windows protected your PC</span> screen appears: click <span class="menu">More info</span>, then <span class="menu">Run anyway</span>. If antivirus software blocks <code>PremiereTranscriberHelper.exe</code>, allow it there.</p></div></li>
+      <li><div><b>Check that it says "Connected"</b><p>The top of the panel shows <span class="ui">Connected</span> when everything is fine. If it says <span class="ui">Offline</span>, see <a href="#troubleshooting">Troubleshooting</a>.</p></div></li>
+    </ol>
+    <figure class="shot narrow"><img src="/media/guide/panel.png" width="847" height="686" alt="The panel in Premiere, in Hebrew: Connected, the Add clips and From timeline buttons, the service and language pickers, and the Transcribe button" loading="lazy"></figure>
+  </section>
+
+  <!-- 2 -->
+  <section id="setup">
+    <h2>First setup</h2>
+    <p>Before the first transcription you need two things: a work folder and a transcription service. Open the settings from the gear at the top of the panel.</p>
+    <ol class="steps">
+      <li><div><b>Choose a work folder</b><p>On the <span class="ui">Files</span> tab, click <span class="ui">Choose folder</span>. This folder holds the audio and transcript files for each clip, so pick a drive with free space. Until you choose a folder, the panel shows a message and won't transcribe.</p></div></li>
+      <li><div><b>Connect a transcription service</b><p>On the <span class="ui">Services</span> tab: paste an ElevenLabs or HappyScribe API key, or download a local ivrit.ai model. You can connect more than one service and pick between them before each transcription. The next section compares them, followed by <a href="#api-keys">a detailed walkthrough of getting an API key</a>.</p></div></li>
+    </ol>
+    <figure class="shot narrow"><img src="/media/guide/services.png" width="881" height="781" alt="The Services tab in the settings, in Hebrew: local ivrit.ai models, HappyScribe and ElevenLabs, with the transcription speed and the number of clips at once" loading="lazy"></figure>
+  </section>
+
+  <!-- 3 -->
+  <section id="services">
+    <h2>Transcription services</h2>
+    <div class="table"><table>
+      <thead><tr><th></th><th>ElevenLabs · recommended</th><th>HappyScribe</th><th>ivrit.ai · local</th></tr></thead>
+      <tbody>
+        <tr><td>Price</td><td>Very affordable</td><td>More expensive</td><td>Free</td></tr>
+        <tr><td>Clips at once</td><td>Up to 20</td><td>Up to 10</td><td>Up to 2</td></tr>
+        <tr><td>Runs</td><td>Online</td><td>Online</td><td>On your computer</td></tr>
+        <tr><td>Speaker detection</td><td>Yes</td><td>Yes</td><td>Only by channel, when each speaker has their own mic</td></tr>
+        <tr><td>Balance in the panel</td><td>Yes, how much credit is left</td><td>No, only on their site</td><td>Not relevant</td></tr>
+      </tbody>
+    </table></div>
+    <p>Next to each service on the <span class="ui">Services</span> tab you'll see two things:</p>
+    <ul class="list">
+      <li><b>The speed</b>, for example <span class="ui">15×</span>: a minute of audio is transcribed in about 4 seconds. The speed appears after your first transcription with that service, and updates based on your transcriptions.</li>
+      <li><b>How many clips are transcribed at once</b>, for example <span class="ui">×4</span>. More clips at once finish a long queue faster. The local model has a lower number, because each clip loads the computer itself.</li>
+    </ul>
+    <p class="muted">With the online services, audio is sent only to the service you chose. API keys are stored in the Mac Keychain or in Windows Credential Manager, not in a plain file.</p>
+
+    <h3>ElevenLabs · recommended</h3>
+    <p>For most work this is the service we recommend, for three reasons:</p>
+    <ul class="list">
+      <li><b>It's very affordable</b>, much more so than HappyScribe.</li>
+      <li><b>It transcribes up to 20 clips at once</b>, compared to 10 with HappyScribe, so a long queue finishes sooner.</li>
+      <li><b>It handles several languages in the same clip well.</b> For example, an interview in Hebrew with sentences in English mixed in.</li>
+    </ul>
+    <p>To connect it you need an API key. <a href="#key-elevenlabs">How to get one, step by step</a>. Once it's connected, the panel shows how much credit is left and when it renews.</p>
+
+    <h3>HappyScribe</h3>
+    <p>This one also needs an API key. <a href="#key-happyscribe">How to get one, step by step</a>.</p>
+
+    <h3>ivrit.ai · local</h3>
+    <p>A free Hebrew model that runs on your computer, so the audio never leaves it. On the <span class="ui">Services</span> tab, choose a folder for the models and click <span class="ui">Download</span>. It downloads from Hugging Face, with no account. If the download is interrupted, click again and it resumes where it stopped. There are two models:</p>
+    <ul class="list">
+      <li><b>Turbo</b> (1.6GB): fast. Good for most work.</li>
+      <li><b>Large</b> (3.1GB): more accurate, and slower.</li>
+    </ul>
+    <p><span class="os">Mac</span>Transcription runs on the Apple graphics processor (Metal).</p>
+    <p><span class="os">Windows</span>Transcription runs on the graphics card through Vulkan: NVIDIA, AMD or Intel. Without a suitable card or driver it falls back to the CPU on its own, and is slower. The settings show the name of the graphics card, and you can turn off <span class="ui">Transcribe on the graphics card (Vulkan)</span> if there's a problem.</p>
+    <div class="note">When a new model comes out, <span class="ui">New version</span> appears next to the model with an <span class="ui">Update</span> button. The previous version stays until you remove it.</div>
+  </section>
+
+  <!-- 3b -->
+  <section id="api-keys">
+    <h2>API keys, step by step</h2>
+    <div class="note"><b>What is an API key?</b> A long string of letters and numbers, a kind of password, that the service gives you. It lets the panel send audio for transcription on behalf of your account. You pay the service directly from your own account. The key is stored only on your computer, in the Mac Keychain or in Windows Credential Manager. Like a password, don't share it with anyone.</div>
+    <p>You do this once, and it takes a few minutes. One service is enough, and we recommend ElevenLabs. There are three stages: create a key on the service's site, copy it, and paste it into the panel.</p>
+
+    <h3 id="key-elevenlabs">ElevenLabs: creating the key</h3>
+    <ol class="steps">
+      <li><div><b>Open an account</b><p>Sign up at <a href="https://elevenlabs.io/app/sign-up" target="_blank" rel="noopener">elevenlabs.io</a> with an email or a Google account. You can start with the free plan and upgrade when you transcribe a lot.</p></div></li>
+      <li><div><b>Go to the keys page</b><p>After you sign in, open <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">the API Keys page</a>. You can also get there from the side menu: <span class="menu">Developers → API Keys</span>.</p></div></li>
+      <li><div><b>Click <span class="menu">Create Key</span> and give it a name</b><p>The name is just for you, for example <code>Premiere</code>. If there's an <span class="menu">Expire After</span> field, leave it on <span class="menu">Never</span>. Otherwise the key stops working after the chosen date, and the panel stops transcribing.</p></div></li>
+      <li><div><b>Set the permissions</b><p>By default the key is restricted (<span class="menu">Restrict Key</span>). That's good, but you need to open up what the panel uses:</p>
+        <ul class="list">
+          <li><span class="menu">Speech to Text</span>: give access. <b>Required</b>, this is the transcription itself.</li>
+          <li><span class="menu">User</span>: give read access (<span class="menu">Read</span>). Recommended. Without it transcription works, but the panel can't show how much credit is left.</li>
+        </ul>
+        <p>Leave everything else with no access.</p></div></li>
+      <li><div><b>Copy the key</b><p>After you create it, the key appears: a long string that starts with <code>sk_</code>. Copy it right away, preferably with the copy button next to the key. The site may not show it again. If you lose it, create a new key; it costs nothing.</p></div></li>
+    </ol>
+
+    <h3 id="key-happyscribe">HappyScribe: creating the key</h3>
+    <ol class="steps">
+      <li><div><b>Open an account</b><p>Sign up at <a href="https://www.happyscribe.com/users/sign_up" target="_blank" rel="noopener">happyscribe.com</a>.</p></div></li>
+      <li><div><b>Go to the API settings</b><p>Click your account, then <span class="menu">Settings → API</span>.</p></div></li>
+      <li><div><b>Copy the key</b><p>If there's no key yet, create one with the button on that page. Copy it with the copy button.</p></div></li>
+    </ol>
+    <p class="muted">The panel also needs a workspace in your HappyScribe account. Most accounts already have one. If the panel says <span class="ui">The key works but no workspace was found</span>, create a workspace on the HappyScribe site and save again.</p>
+
+    <h3 id="key-panel">Pasting the key into the panel</h3>
+    <ol class="steps">
+      <li><div><b>Open the settings</b><p>Click the gear at the top of the panel and go to the <span class="ui">Services</span> tab.</p></div></li>
+      <li><div><b>Click the key icon</b><p>Under <span class="ui">Online services</span>, in the service's row, there's a key icon (<span class="ui">Add an API key</span>). Click it and a field opens.</p></div></li>
+      <li><div><b>Paste and save</b><p>Paste the key into the <span class="ui">New key</span> field with <span class="menu">Cmd+V</span> on a Mac or <span class="menu">Ctrl+V</span> on Windows, and click <span class="ui">Save</span>.</p></div></li>
+      <li><div><b>Check that it worked</b><p>The panel checks the key with the service before saving it. When everything is fine you'll see <span class="ui">The key is saved and checked</span>, and the service shows <span class="ui">Connected</span>. ElevenLabs also shows how much credit is left. Now you can pick the service in the panel and transcribe.</p></div></li>
+    </ol>
+    <figure class="shot narrow"><img src="/media/guide/services.png" width="881" height="781" alt="The Services tab, in Hebrew: each online service shows Connected, with the key icon beside it" loading="lazy"></figure>
+
+    <h3>If something doesn't work</h3>
+    <dl class="faq">
+      <dt>"ElevenLabs rejected the API key"</dt>
+      <dd>The key probably wasn't copied in full, or a space got in. Copy it again with the copy button on the service's site, and paste it again. If the key was deleted or expired, create a new one.</dd>
+      <dt>"The ElevenLabs key has no Speech to Text permission"</dt>
+      <dd>Go back to <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">the API Keys page</a>, edit the key and give it access to <span class="menu">Speech to Text</span> (step 4 above). You don't need to paste it into the panel again.</dd>
+      <dt>"The key cannot read account data"</dt>
+      <dd>Transcription works; only the credit isn't shown. To fix it, give the key <span class="menu">Read</span> access to <span class="menu">User</span>.</dd>
+      <dt>"Not enough ElevenLabs credit"</dt>
+      <dd>The key is fine, but the account is out of credit. Add credit or upgrade your plan on the service's site.</dd>
+      <dt>Replacing a key</dt>
+      <dd>Click the key icon in the service's row again (<span class="ui">Replace the API key</span>), and paste the new key.</dd>
+    </dl>
+  </section>
+
+  <!-- 4 -->
+  <section id="transcribe">
+    <h2>Transcribing clips</h2>
+    <h3>Add clips to the queue</h3>
+    <p>There are three ways:</p>
+    <ul class="list">
+      <li><span class="ui">Add clips</span>: adds what's selected in the Project panel or the timeline. If nothing is selected, a list of the clips in the project opens. You can tick all of them, or only clips without a transcript.</li>
+      <li><span class="ui">From timeline</span>: every clip in the open timeline. You choose which tracks to take and which audio channels.</li>
+      <li>Drag and drop: drag clips from the Project panel or the timeline onto the <span class="ui">Drop clips here</span> area.</li>
+    </ul>
+    <p>The panel skips clips with no audio and clips that already have a transcript. Completely silent clips aren't sent for transcription, so you don't pay for them.</p>
+    <figure class="shot"><video autoplay muted loop playsinline preload="metadata" poster="/media/guide/add-clips.jpg" width="1280" height="906" aria-label="Adding clips from the Project panel, picking a channel and speaker name, transcribing, and the transcript in the Text panel"><source src="/media/guide/add-clips.mp4" type="video/mp4"></video></figure>
+
+    <h3>Choose how to transcribe</h3>
+    <ul class="list">
+      <li><b>Transcription service</b>: one of the services you connected.</li>
+      <li><b>Language of the speech</b>: Hebrew or English.</li>
+      <li><b>Auto-import</b>: each transcript goes into its clip as soon as it's ready. Without this option, click <span class="ui">Import</span> in each clip's row.</li>
+      <li><b>Redo transcribed</b>: transcribes again clips that already have a transcript. The panel doesn't overwrite the existing transcript. The new file is saved in the work folder, and you can import it by hand (see <a href="#troubleshooting">Troubleshooting</a>).</li>
+    </ul>
+
+    <h3>Click "Transcribe"</h3>
+    <p>Each clip in the queue goes through several stages: analyzing channels, extracting the channel, uploading (for online services), transcribing, refining timing and importing. At the end it shows <span class="ui">Done and imported</span>. The bottom of the panel shows how many clips are done, the total length and roughly how much time is left. The time estimate appears after the first transcription with each service.</p>
+    <ul class="list">
+      <li><span class="ui">Stop</span> stops the queue. Clips that already finished stay.</li>
+      <li><span class="ui">Clear</span> removes finished or waiting clips from the queue. No files are deleted.</li>
+      <li><span class="ui">Remove</span> in a clip's row removes only that clip from the queue.</li>
+      <li><span class="ui">Open folder</span> in a clip's row opens the folder with its transcript file.</li>
+    </ul>
+  </section>
+
+  <!-- 5 -->
+  <section id="channels">
+    <h2>Audio channels and speaker names</h2>
+    <p>When a shoot has several mics, the panel checks the channels of each clip and picks the clean one on its own: the lav mic, not the camera mic. When there are several lav mics, it suggests all of them. It also spots duplicate channels, for example <span class="ui">Same as ch 3</span>. The choice shows in the clip's row.</p>
+    <p>To change it, click the channels button in the clip's row. A list of the channels opens, with the speech level in each and the type of mic detected. You can:</p>
+    <ul class="list">
+      <li><b>Turn channels on and off.</b> When more than one channel is on, the panel mixes them into one channel (<span class="ui">mix</span>), so you pay for the clip only once. Each speaker is identified by the channel where they're loudest.</li>
+      <li><b>Give each channel a speaker name</b>, for example the interviewee's name and "Interviewer". The names appear in the transcript instead of a generic name like "Speaker".</li>
+      <li><b>Click <span class="ui">Apply to all clips with these channels</span></b>, so the same choice and names apply to every clip in the queue with the same channel layout. Handy when you shoot a whole day with the same mic setup.</li>
+    </ul>
+    <p class="muted">Under the list it says how much time will be billed, and the bottom of the panel shows roughly how long the queue will take.</p>
+    <figure class="shot narrow"><img src="/media/guide/channels.png" width="1170" height="1237" alt="Choosing channels for a clip, in Hebrew: channel 2 lav mic and channel 3 camera mic turned on, with speaker names, mixed into one channel" loading="lazy"></figure>
+  </section>
+
+  <!-- 6 -->
+  <section id="text-panel">
+    <h2>The transcript in the Text panel</h2>
+    <p>The transcript goes into the clip itself, just like a transcript Premiere makes on its own. Open the clip in the Source Monitor and open <span class="menu">Window → Text</span>, on the <span class="menu">Transcript</span> tab. From there you work as usual: search for a word, select text to set In and Out, and insert it into the timeline.</p>
+    <ul class="list">
+      <li>Each paragraph in the transcript is a segment with a speaker name and timing. In the <a href="#settings">settings</a> you can set how long a segment can be.</li>
+      <li>To rename a speaker: click <span class="menu">•••</span> next to the name and choose <span class="menu">Edit speaker names</span>. The change applies to every segment of that speaker. You can also name the channels before transcribing (see <a href="#channels">Audio channels and speaker names</a>).</li>
+    </ul>
+    <figure class="shot"><video autoplay muted loop playsinline preload="metadata" poster="/media/guide/speakers.jpg" width="1280" height="860" aria-label="Renaming speakers and searching for a word in a Hebrew transcript in the Premiere Text panel"><source src="/media/guide/speakers.mp4" type="video/mp4"></video></figure>
+  </section>
+
+  <!-- 7 -->
+  <section id="settings">
+    <h2>Settings</h2>
+    <p>Open the settings from the gear at the top of the panel. They have four tabs:</p>
+    <div class="table"><table>
+      <tbody>
+        <tr><td><b>Services</b></td><td>API keys, local models, transcription on the graphics card, and how many clips are transcribed at once.</td></tr>
+        <tr><td><b>Options</b></td><td><span class="ui">Longest segment</span>: the longest a line in the Text panel can be, from 3 to 600 seconds (default: 20).<br><span class="ui">Refine word timing</span>: moves word edges to the real silences in the audio, so a text-based cut lands in the right place.<br><span class="ui">Hover tips</span> and <span class="ui">Interface language</span>: Hebrew or English.</td></tr>
+        <tr><td><b>Files</b></td><td>The work folder, and what to do with the files after import (see <a href="#files">Files and folders</a>).</td></tr>
+        <tr><td><b>About</b></td><td>The installed version, contact, the log file and the support page.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 8 -->
+  <section id="files">
+    <h2>Files and folders</h2>
+    <p>Each clip is saved in its own folder: <span class="path">work folder / project name / clip name</span>. The folder holds the audio file that was sent for transcription and the transcript file.</p>
+    <p>On the <span class="ui">Files</span> tab you choose what happens after a successful import:</p>
+    <ul class="list">
+      <li><span class="ui">Keep all</span>: no file is deleted.</li>
+      <li><span class="ui">Delete audio</span> (recommended): the audio file takes most of the space. The transcript file stays, so you can import it again.</li>
+      <li><span class="ui">Delete all</span>: all of the clip's work files are deleted, and there's no file left to import again.</li>
+    </ul>
+    <p>The panel deletes only after a successful import. Clips waiting for a manual import aren't deleted. <span class="ui">Clean up now</span> deletes the audio files in every folder that already has a transcript.</p>
+    <div class="note warn">Deleting is permanent, not to the trash. That's why the panel asks you to click twice to confirm.</div>
+  </section>
+
+  <!-- 9 -->
+  <section id="update">
+    <h2>Updating to a new version</h2>
+    <p>When a new version comes out, the settings show <span class="ui">Version X available</span>, with a link to the site. Download the new file and double-click it, just like the install. Creative Cloud replaces the installed version, and your settings, keys and models are kept.</p>
+    <p class="muted">If the queue is in the middle of work, the helper app finishes what it already started and only then updates.</p>
+  </section>
+
+  <!-- 10 -->
+  <section id="troubleshooting">
+    <h2>Troubleshooting</h2>
+    <dl class="faq">
+      <dt>The top of the panel says "Offline"</dt>
+      <dd>The operating system or antivirus software blocked the helper app. Go back to step 4 of <a href="#install">the install</a>, then close and reopen the panel. If that doesn't help, send the log file (below).</dd>
+
+      <dt>The clip already has a transcript, and I want to transcribe it again</dt>
+      <dd>Turn on <span class="ui">Redo transcribed</span> and transcribe. The panel doesn't overwrite an existing transcript, so the clip ends with <span class="ui">Ready for a manual import</span>. Click <span class="ui">Open folder</span>, then in the Text panel choose <span class="menu">… → Import Transcript</span> and pick the file from the folder. You can undo the import with <span class="menu">Cmd+Z</span> or <span class="menu">Ctrl+Z</span>.</dd>
+
+      <dt><span class="os">Mac</span>"macOS blocked access to the audio file"</dt>
+      <dd>The files are on an external drive or in a protected folder. In <span class="menu">System Settings → Privacy &amp; Security → Files and Folders</span>, allow access to the drive, then try again.</dd>
+
+      <dt>"The media file is not responding" or "Folder not found"</dt>
+      <dd>The drive or server the footage is on is disconnected. Reconnect it and try again.</dd>
+
+      <dt>"Add your API key in Settings" or "rejected the API key"</dt>
+      <dd>Paste a new key on the <span class="ui">Services</span> tab. With ElevenLabs, make sure the key has <span class="menu">Speech to Text</span> permission. All the details are in <a href="#api-keys">API keys, step by step</a>.</dd>
+
+      <dt>"Not enough credit"</dt>
+      <dd>Add credit to your account with the service. ElevenLabs shows the balance in the panel; HappyScribe only on their site.</dd>
+
+      <dt>"The transcription stopped midway"</dt>
+      <dd>The service may already have charged for the file. Check your account with the service before trying again.</dd>
+
+      <dt>"The model is not installed" or "Download a model first"</dt>
+      <dd>Download the model on the <span class="ui">Services</span> tab. If the download failed, click again and it resumes where it stopped. If it says <span class="ui">Not enough free disk space</span>, choose a models folder on another drive.</dd>
+
+      <dt><span class="os">Windows</span>Local transcription is slow</dt>
+      <dd>The <span class="ui">Services</span> tab says whether transcription runs on the graphics card or on the CPU, and why. If it says <span class="ui">No Vulkan driver</span>, update the graphics card driver from the maker's site.</dd>
+
+      <dt>What should I send if something doesn't work?</dt>
+      <dd>A screenshot of the panel, your OS version, and the log file. The <span class="ui">About</span> tab has a button that opens its folder. It's here:<br>
+        <span class="os">Mac</span><span class="path">~/Library/Logs/premiere-transcriber.log</span><br>
+        <span class="os">Windows</span><span class="path">%LOCALAPPDATA%\Premiere Transcriber\helper.log</span><br>
+        Send it to <a href="mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber">studio@brener.info</a>. You can also describe the problem in <a href="/feedback?type=bug">the feedback form</a> (in Hebrew, but you can write in English) and email the log file.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Ariel Brener · <a href="/feedback">Feedback</a> · <a href="mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber">studio@brener.info</a> · <a href="/support-me">Like the tool? Support it with any amount ♥</a></div></footer>
+
+<script>
+document.getElementById("print").addEventListener("click", function () {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "guide-print", title: "Guide: save as PDF (English)", event: true }); } catch (e) {}
+  window.print();
+});
+if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  Array.prototype.forEach.call(document.querySelectorAll(".shot video"), function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+}
+</script>
+</body>
+</html>

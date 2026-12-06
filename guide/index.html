@@ -8,6 +8,8 @@
 <meta property="og:title" content="מדריך שימוש · Premiere Hebrew Transcriber">
 <meta property="og:description" content="התקנה, הגדרה ותמלול חומרי גלם בעברית ישירות לפאנל Text של פרמייר.">
 <meta property="og:image" content="https://transcriber.brener.info/media/poster.jpg">
+<link rel="alternate" hreflang="he" href="https://transcriber.brener.info/guide">
+<link rel="alternate" hreflang="en" href="https://transcriber.brener.info/en/guide/">
 <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,9 +84,15 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
   th,td{padding:8px 10px}
   .menu{white-space:normal}
 }
+.lang{margin-inline-start:8px;font-size:14px;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:3px 12px;white-space:nowrap}
+.lang:hover{border-color:var(--accent);text-decoration:none}
+@media (max-width:480px){
+  header .back{display:none}
+  .lang{margin-inline-start:auto}
+}
 @media print{
   :root{--bg:#fff;--bg2:#f4f5f7;--card:#fff;--line:#d5d9e0;--fg:#111;--muted:#444;--dim:#666;--accent-soft:#e8f0fe;--accent-hi:#1a5fd0;color-scheme:light}
-  header .back,.print,.shot.todo,footer a[href="/support-me"]{display:none}
+  header .back,.lang,.print,.shot.todo,footer a[href="/support-me"]{display:none}
   section{padding-top:24px;break-inside:auto}
   ol.steps>li,.note,table{break-inside:avoid}
   a{color:var(--fg)}
@@ -95,6 +103,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
 <header><div class="wrap">
   <a class="brand" href="/"><img src="/img/logo.svg" alt="">Premiere Hebrew Transcriber</a>
   <a class="back" href="/">לאתר התוסף</a>
+  <a class="lang" href="/en/guide/" hreflang="en" lang="en">English</a>
 </div></header>
 
 <main class="wrap">

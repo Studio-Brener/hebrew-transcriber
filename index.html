@@ -8,6 +8,8 @@
 <meta property="og:title" content="Premiere Hebrew Transcriber">
 <meta property="og:description" content="תמלול חומרי גלם בעברית, ישר לתוך הקליפ בפרמייר.">
 <meta property="og:image" content="https://transcriber.brener.info/media/poster.jpg">
+<link rel="alternate" hreflang="he" href="https://transcriber.brener.info/">
+<link rel="alternate" hreflang="en" href="https://transcriber.brener.info/en/">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,7 +96,10 @@ footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px
 footer h4{color:var(--fg);font-weight:500;margin:0 0 .4rem;font-size:15px}
 footer p{margin:0}
 footer .credits{direction:ltr;text-align:right}
+.lang{margin-inline-start:8px;font-size:14px;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:3px 12px;white-space:nowrap}
+.lang:hover{border-color:var(--accent);text-decoration:none}
 @media (max-width:860px){
+  .lang{margin-inline-start:auto}
   .hero{grid-template-columns:minmax(0,1fr);padding-top:40px;gap:28px}
   h1{font-size:36px}
   .grid,footer .wrap,.how{grid-template-columns:1fr}
@@ -109,6 +114,7 @@ footer .credits{direction:ltr;text-align:right}
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><img src="img/logo.svg" alt="">Premiere Hebrew Transcriber</a>
   <nav><a href="#video">סרטון</a><a href="#how">איך זה עובד</a><a href="#install">התקנה</a><a href="#services">שירותי תמלול</a><a href="/guide">מדריך</a><a href="#faq">שאלות נפוצות</a><a href="/feedback">משוב</a><a href="#contact">יצירת קשר</a></nav>
+  <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
 </div></header>
 
 <main>

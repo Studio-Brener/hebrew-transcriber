@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premiere Hebrew Transcriber · Hebrew transcription for Premiere Pro</title>
+<meta name="description" content="A Premiere Pro panel that finds the clean audio channel, transcribes Hebrew footage and puts the transcript straight into the clip, with speaker names.">
+<meta property="og:title" content="Premiere Hebrew Transcriber">
+<meta property="og:description" content="Hebrew footage transcription, straight into the clip in Premiere Pro.">
+<meta property="og:image" content="https://transcriber.brener.info/media/poster.jpg">
+<link rel="alternate" hreflang="he" href="https://transcriber.brener.info/">
+<link rel="alternate" hreflang="en" href="https://transcriber.brener.info/en/">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<script data-goatcounter="https://heb-transcriber.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+:root{
+  --bg:#0c0e12; --bg2:#13161c; --card:#171b22; --line:#262b35; --fg:#eef1f5; --muted:#9aa3b2; --dim:#6b7383;
+  --accent:#2f7cf6; --accent-hi:#4b8ff8; --accent-soft:#16233b; --ok:#5ccf8a; --warn:#f2bf5b;
+  --font:"Heebo",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace; --r:12px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.7}
+a{color:var(--accent-hi);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(12,14,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);font-weight:700;font-size:16px;direction:ltr}
+.brand img{width:30px;height:30px}
+nav{margin-inline-start:auto;display:flex;gap:22px;font-size:15px}
+nav a{color:var(--muted)}
+nav a:hover{color:var(--fg);text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:40px}
+.eyebrow{color:var(--accent-hi);font-weight:500;font-size:15px}
+h1{font-size:46px;line-height:1.15;margin:.3rem 0 1rem;font-weight:700;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent-hi)}
+.lead{color:var(--muted);font-size:19px;margin:0 0 1.6rem;max-width:34em}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;font-weight:500;font-size:17px;padding:13px 26px;border-radius:999px;border:0;cursor:pointer}
+.btn:hover{background:var(--accent-hi);text-decoration:none}
+.btn svg{width:20px;height:20px}
+.btn .size{unicode-bidi:isolate;font-size:14px;font-weight:400;opacity:.85}
+.btn .size:empty{display:none}
+.alt{font-size:15px;color:var(--muted)}
+.meta{margin-top:12px;font-size:14px;color:var(--dim)}
+.meta span+span::before{content:"·";margin:0 8px}
+.panel-art{width:100%;height:auto;display:block;filter:drop-shadow(0 20px 50px rgba(0,0,0,.45))}
+section{padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:60px}
+h2{font-size:30px;line-height:1.25;margin:0 0 .5rem;font-weight:700}
+.sub{color:var(--muted);margin:0 0 1.8rem;max-width:40em}
+.video{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+.video video{width:100%;height:100%;display:block}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.card h3{margin:.6rem 0 .3rem;font-size:18px;font-weight:500}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.icon{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent-hi);display:flex;align-items:center;justify-content:center}
+.icon svg{width:20px;height:20px}
+.how{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.demo{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#1d1f24;line-height:0}
+.demo video{width:100%;height:auto;display:block}
+.tabs{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:22px}
+.tabs button{background:transparent;color:var(--muted);border:0;font:inherit;font-size:15px;padding:6px 22px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--accent);color:#fff}
+.req{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px;padding:0;list-style:none}
+.req li{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;color:var(--muted)}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+ol.steps>li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent-hi);font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;font-weight:500}
+.steps p{margin:.2rem 0 0;color:var(--muted);font-size:15px}
+.steps ul{margin:.4rem 0 0;padding-inline-start:18px;color:var(--muted);font-size:15px}
+.ui{color:var(--fg);font-weight:500}
+.menu{direction:ltr;unicode-bidi:isolate;white-space:nowrap;color:var(--fg);font-weight:500}
+code,.path{font-family:var(--mono);font-size:13.5px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.compare .card.rec{border-color:#2f5fae;position:relative}
+.rec-badge{position:absolute;top:-11px;inset-inline-start:18px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:500;border-radius:999px;padding:1px 12px}
+.compare .card .tag{display:inline-block;font-size:13px;color:var(--accent-hi);background:var(--accent-soft);border-radius:999px;padding:1px 10px;margin-top:.6rem}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent-hi);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p,details ul{color:var(--muted);font-size:15px;margin:.6rem 0 0}
+.news{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px}
+.news h3{margin:0 0 .4rem;font-size:17px;font-weight:500}
+.news ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--dim);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer h4{color:var(--fg);font-weight:500;margin:0 0 .4rem;font-size:15px}
+footer p{margin:0}
+
+.lang{margin-inline-start:8px;font-size:14px;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-family:"Heebo",system-ui,sans-serif}
+.lang:hover{border-color:var(--accent);text-decoration:none}
+.note-en{background:var(--card);border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:var(--r);padding:12px 16px;margin:0 0 22px;color:var(--muted);font-size:15px}
+.note-en span{color:var(--fg);font-weight:500}
+@media (max-width:860px){
+  .lang{margin-inline-start:auto}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:40px;gap:28px}
+  h1{font-size:36px}
+  .grid,footer .wrap,.how{grid-template-columns:1fr}
+  .demo{order:-1}
+  nav{display:none}
+  .menu{white-space:normal}
+  .brand{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="/img/logo.svg" alt="">Premiere Hebrew Transcriber</a>
+  <nav><a href="#video">Video</a><a href="#how">How it works</a><a href="#install">Install</a><a href="#services">Services</a><a href="/en/guide/">Guide</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <a class="lang" href="/" hreflang="he" lang="he">עברית</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="eyebrow">Premiere Hebrew Transcriber</div>
+    <h1>Hebrew footage transcription, <em>straight into the clip.</em></h1>
+    <p class="lead">A Premiere Pro panel that finds the clean audio channel on its own, transcribes Hebrew and puts the transcript in the Text panel, with speaker names and precise timing. Drop clips, click, and edit by text.</p>
+    <div class="dl">
+      <a class="btn" id="dl-main" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span id="dl-label">Download</span><span id="dl-size" class="size"></span></a>
+      <a class="alt" id="dl-alt" href="#install"></a>
+    </div>
+    <div class="meta" id="meta"><span>Mac with Apple silicon and Windows</span><span>Premiere Pro 25.6 or later</span></div>
+  </div>
+  <svg class="panel-art" viewBox="0 0 520 400" role="img" aria-label="The panel inside Premiere: a queue of clips being transcribed">
+    <rect width="520" height="400" rx="14" fill="#1d1f24" stroke="#30343d"/>
+    <rect width="520" height="44" rx="14" fill="#25282e"/><rect y="30" width="520" height="14" fill="#25282e"/>
+    <text x="24" y="28" fill="#eef1f5" font-family="Heebo" font-weight="700" font-size="15">Transcribe</text>
+    <text x="352" y="28" fill="#5ccf8a" font-family="Heebo" font-size="12">Connected</text>
+    <rect x="430" y="13" width="72" height="20" rx="10" fill="#3a3e46"/><text x="466" y="28" text-anchor="middle" fill="#dfe3ea" font-family="Heebo" font-size="11">Settings</text>
+    <rect x="18" y="58" width="484" height="40" rx="6" fill="none" stroke="#4a4f59" stroke-dasharray="5 4"/>
+    <text x="260" y="83" text-anchor="middle" fill="#8b93a1" font-family="Heebo" font-size="13">Drop clips here</text>
+    <g font-family="Heebo" font-size="13">
+      <line x1="0" y1="118" x2="520" y2="118" stroke="#30343d"/>
+      <text x="24" y="146" fill="#eef1f5">INTERVIEW_A.mov</text>
+      <text x="184" y="146" fill="#8b93a1">18:40</text>
+      <rect x="228" y="131" width="100" height="22" rx="11" fill="#3a3e46"/><text x="278" y="146" text-anchor="middle" fill="#dfe3ea" font-size="11">ch 2 · auto</text>
+      <text x="496" y="146" text-anchor="end" fill="#5ccf8a">Done and imported</text>
+      <line x1="0" y1="168" x2="520" y2="168" stroke="#30343d"/>
+      <text x="24" y="196" fill="#eef1f5">INTERVIEW_B.mov</text>
+      <text x="184" y="196" fill="#8b93a1">22:05</text>
+      <rect x="228" y="181" width="100" height="22" rx="11" fill="#3a3e46"/><text x="278" y="196" text-anchor="middle" fill="#dfe3ea" font-size="11">ch 1+2 · mix</text>
+      <text x="496" y="192" text-anchor="end" fill="#79b4ff">Transcribing 64%</text>
+      <rect x="360" y="200" width="136" height="3" fill="#3a3e46"/><rect x="360" y="200" width="87" height="3" fill="#2f7cf6"/>
+      <line x1="0" y1="218" x2="520" y2="218" stroke="#30343d"/>
+      <text x="24" y="246" fill="#eef1f5">STREET_04.mov</text>
+      <text x="184" y="246" fill="#8b93a1">06:12</text>
+      <rect x="228" y="231" width="100" height="22" rx="11" fill="#3a3e46"/><text x="278" y="246" text-anchor="middle" fill="#dfe3ea" font-size="11">ch 1 · auto</text>
+      <text x="496" y="246" text-anchor="end" fill="#8b93a1">Queued</text>
+      <line x1="0" y1="268" x2="520" y2="268" stroke="#30343d"/>
+      <text x="24" y="296" fill="#eef1f5">BROLL_City.mov</text>
+      <text x="184" y="296" fill="#8b93a1">03:47</text>
+      <text x="496" y="296" text-anchor="end" fill="#8b93a1">Ready to transcribe</text>
+      <line x1="0" y1="318" x2="520" y2="318" stroke="#30343d"/>
+    </g>
+    <text x="24" y="372" fill="#8b93a1" font-family="Heebo" font-size="12">4 clips · 50:44 to transcribe · about 6 min</text>
+    <rect x="384" y="352" width="118" height="30" rx="15" fill="#2f7cf6"/><text x="443" y="372" text-anchor="middle" fill="#fff" font-family="Heebo" font-weight="700" font-size="13">Transcribing</text>
+  </svg>
+</div>
+
+<section id="video"><div class="wrap">
+  <h2>See it in action</h2>
+  <p class="sub">43 seconds on what the panel does. The video is in Hebrew.</p>
+  <div class="video"><video controls playsinline preload="metadata" poster="/media/poster.jpg"><source src="/media/promo.mp4" type="video/mp4"></video></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>What it does</h2>
+  <p class="sub">Everything you need to go from raw footage to text-based editing, without exporting and importing files by hand.</p>
+  <div class="grid">
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg></div><h3>The clean channel, automatically</h3><p>Analyzes every audio channel and picks the lav mic, not the camera mic.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19a4 4 0 0 0-8 0M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M21 19a3 3 0 0 0-4-2.8M3 19a3 3 0 0 1 4-2.8"/></svg></div><h3>Speaker names</h3><p>Several mics in the clip? Each channel gets a name, and the transcript is labeled by who spoke.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>A queue for many clips</h3><p>Drop clips or pick only the ones without a transcript, and transcribe several at once.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>Precise timing</h3><p>Word edges are aligned to the silences in the audio, so a text-based cut lands in the right place.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4 4 0 0 1-1 9z"/></svg></div><h3>Online or local</h3><p>ElevenLabs, HappyScribe, or an ivrit.ai model that runs free on your computer, so the footage never leaves it.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m15 17 2 2 4-4"/></svg></div><h3>Straight to the Text panel</h3><p>The transcript goes into the clip itself, in segments of up to 20 seconds. Search, select and edit by text.</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">A recording from Premiere: from dragging clips out of the Project panel, through picking the channel and speaker name, to the Hebrew text in the Text panel.</p>
+  <div class="how">
+    <ol class="steps">
+      <li><div><b>Drop clips on the panel</b><p>Straight from the Project panel. You can also click <span class="ui">Add clips</span>, or <span class="ui">From timeline</span> to take every clip in the timeline.</p></div></li>
+      <li><div><b>The panel prepares the queue</b><p>It picks the clean channel for each clip and skips clips that already have a transcript. You can change the channel and name each speaker.</p></div></li>
+      <li><div><b>Click <span class="ui">Transcribe</span></b><p>When the queue finishes, the transcript is already inside the clip. Open the Text panel and edit by text, with speaker names and timing.</p></div></li>
+    </ol>
+    <div class="demo"><video id="demo" autoplay muted loop playsinline preload="metadata" poster="/media/guide/add-clips.jpg" width="1280" height="906" aria-label="Demo: dragging clips from the Project panel to the panel, picking a channel and speaker name, transcribing, and the transcript in the Text panel"><source src="/media/guide/add-clips.mp4" type="video/mp4"></video></div>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Install</h2>
+  <p class="sub">A few minutes, with no other software to install. The full walkthrough, including connecting a service, audio channels and troubleshooting, is in <a href="/en/guide/">the user guide</a>.</p>
+  <div class="note-en">The panel's interface is in Hebrew by default. To switch it to English: the gear at the top of the panel (<span lang="he">הגדרות</span>) → <span lang="he">אפשרויות</span> tab → <span lang="he">שפת הממשק</span> → English.</div>
+  <div class="tabs" role="tablist"><button id="t-mac" class="on" role="tab">Mac</button><button id="t-win" role="tab">Windows</button></div>
+
+  <div id="p-mac">
+    <ul class="req"><li>Mac with Apple silicon, M1 or later</li><li>Premiere Pro 25.6 or later</li><li>About 2GB free for local transcription</li></ul>
+    <ol class="steps">
+      <li><div><b>Download the file and quit Premiere</b><p>The file <span class="path">PremiereTranscriber-mac.ccx</span>, from the button above.</p></div></li>
+      <li><div><b>Double-click the file</b><p>Creative Cloud opens an install window. If it warns that the plugin doesn't come from Adobe, that's expected and you can confirm.</p></div></li>
+      <li><div><b>Open the panel in Premiere</b><p>From the menu <span class="menu">Window → UXP Plugins → Premiere Hebrew Transcriber</span>. It's worth docking it next to the Project panel and saving the workspace.</p></div></li>
+      <li><div><b>Allow it the first time</b><p>The panel starts a small helper app in the background. It runs only while the panel is open and quits on its own.</p>
+        <ul><li>If Premiere asks whether to run it: allow it and tick the box to remember.</li><li>If macOS blocks it: <span class="menu">System Settings → Privacy &amp; Security</span>, scroll down and click <span class="ui">Open Anyway</span>.</li></ul>
+        <p>When everything is fine, the top of the panel says <span class="ui">Connected</span>.</p></div></li>
+      <li><div><b>Pick a work folder and a transcription service</b><p>In <span class="ui">Settings</span>: on the <span class="ui">Files</span> tab choose a folder, and on the <span class="ui">Services</span> tab paste an API key (<a href="/en/guide/#api-keys">how to get a key</a>) or download a local model. Keys are stored in the Mac Keychain.</p></div></li>
+      <li><div><b>Drop clips and transcribe</b><p>Drag clips from the Project panel to the panel and click <span class="ui">Transcribe</span>. If the files are on an external drive, macOS asks once whether to allow access.</p></div></li>
+    </ol>
+  </div>
+
+  <div id="p-win" hidden>
+    <ul class="req"><li>Windows 10 or 11, 64-bit</li><li>Premiere Pro 25.6 or later</li><li>For local transcription: a CPU from 2013 or later. A graphics card speeds it up a lot</li></ul>
+    <ol class="steps">
+      <li><div><b>Download the file and quit Premiere</b><p>The file <span class="path">PremiereTranscriber-win.ccx</span>, from the button above.</p></div></li>
+      <li><div><b>Double-click the file</b><p>Creative Cloud opens an install window. If it warns that the plugin doesn't come from Adobe, that's expected and you can confirm.</p></div></li>
+      <li><div><b>Open the panel in Premiere</b><p>From the menu <span class="menu">Window → UXP Plugins → Premiere Hebrew Transcriber</span>. It's worth docking it next to the Project panel and saving the workspace.</p></div></li>
+      <li><div><b>Allow it the first time</b><p>The panel starts a small helper app in the background (<span class="path">PremiereTranscriberHelper.exe</span>). It opens no window and quits on its own.</p>
+        <ul><li>If Premiere asks whether to run it: allow it and tick the box to remember.</li><li>If a blue <span class="menu">Windows protected your PC</span> screen appears: click <span class="menu">More info</span>, then <span class="menu">Run anyway</span>.</li><li>If antivirus software blocks it: allow it there.</li></ul>
+        <p>When everything is fine, the top of the panel says <span class="ui">Connected</span>.</p></div></li>
+      <li><div><b>Pick a work folder and a transcription service</b><p>In <span class="ui">Settings</span>: on the <span class="ui">Files</span> tab choose a folder, and on the <span class="ui">Services</span> tab paste an API key (<a href="/en/guide/#api-keys">how to get a key</a>) or download a local model. Keys are stored in Windows Credential Manager.</p></div></li>
+      <li><div><b>Drop clips and transcribe</b><p>Drag clips from the Project panel to the panel and click <span class="ui">Transcribe</span>.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="services" class="compare"><div class="wrap">
+  <h2>Which transcription service?</h2>
+  <p class="sub">One is enough, and for most work we recommend ElevenLabs. You can switch services before each transcription, from the menu in the panel.</p>
+  <div class="grid">
+    <div class="card rec"><span class="rec-badge">Recommended</span><h3>ElevenLabs</h3><p>Very affordable, and transcribes up to 20 clips at once. Handles clips that mix Hebrew and English well, and identifies speakers. The panel shows how much credit is left.</p><span class="tag">Online</span></div>
+    <div class="card"><h3>HappyScribe</h3><p>Good Hebrew transcription, but more expensive, and up to 10 clips at once. The balance is shown on the HappyScribe site.</p><span class="tag">Online</span></div>
+    <div class="card"><h3>ivrit.ai · local</h3><p>Free, and the footage never leaves your computer. You download a model once (1.6GB). On a Mac with Apple silicon it's the fastest of all. On Windows it runs on the graphics card (NVIDIA, AMD or Intel). Without a suitable card it falls back to the CPU on its own, and is slower.</p><span class="tag">Free and private</span></div>
+  </div>
+</div></section>
+
+<section id="news-sec"><div class="wrap">
+  <h2>What's new</h2>
+  <div class="news" id="news"><h3 id="news-title">Latest version</h3><p id="news-text">Release notes (in Hebrew) are on <a id="news-link" href="https://github.com/Studio-Brener/hebrew-transcriber/releases/latest" target="_blank" rel="noopener">GitHub</a>.</p></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>FAQ</h2>
+  <details><summary>The top of the panel says "Offline"</summary><p>The operating system or antivirus software blocked the helper app. Go back to step 4 of the install, then close and reopen the panel. If that doesn't help, send the log file (see below).</p></details>
+  <details><summary>The clip already has a transcript</summary><p>The panel never overwrites an existing transcript. To transcribe again, turn on <span class="ui">Redo transcribed</span>, then import the file from the work folder via <span class="menu">Text → … → Import Transcript</span>. You can undo that with Cmd+Z or Ctrl+Z.</p></details>
+  <details><summary>Where are the files saved?</summary><p>Only in the work folder you pick in Settings, in a folder per project and per clip. You can choose to delete the audio files after a successful transcription, to save space.</p></details>
+  <details><summary>What about privacy?</summary><p>Audio is sent only to the service you chose. With local transcription it never leaves your computer. The helper app is reachable only from the computer itself, and API keys are stored in the system's password store.</p></details>
+  <details><summary>How do I update to a new version?</summary><p>Download the new file from this page and open it. Creative Cloud replaces the installed version, and your settings are kept. The installed version is shown in the panel's settings.</p></details>
+  <details><summary>Does it transcribe English too?</summary><p>Yes. Next to the service in the panel, pick the language of the speech: Hebrew or English.</p></details>
+  <details><summary>What should I send if something doesn't work?</summary><p>A screenshot of the panel, your OS version, and the log file:</p><ul><li>Mac: <span class="path">~/Library/Logs/premiere-transcriber.log</span></li><li>Windows: <span class="path">%LOCALAPPDATA%\Premiere Transcriber\helper.log</span></li></ul></details>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <div><h4>Premiere Hebrew Transcriber</h4><p>© 2026 Ariel Brener. All rights reserved. For personal use only; the tool may not be distributed or sold.</p></div>
+  <div><h4>Contact</h4><p>Ideas, requests and bug reports: <a href="/feedback">the feedback form</a> (in Hebrew, but you can write in English), or email <a href="mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber">studio@brener.info</a></p><p style="margin-top:.6rem"><a href="/support-me">Like the tool? Support it with any amount ♥</a></p></div>
+  <div><h4>Open-source components</h4><p class="credits">FFmpeg · LGPL 2.1<br>Python · PSF License<br>whisper.cpp · MIT<br>ivrit.ai models · Apache 2.0</p></div>
+</div></footer>
+
+<script>
+(function () {
+  var REPO = "Studio-Brener/hebrew-transcriber";
+  var FILES = { mac: "PremiereTranscriber-mac.ccx", win: "PremiereTranscriber-win.ccx" };
+  var NAMES = { mac: "Mac", win: "Windows" };
+  var latest = "https://github.com/" + REPO + "/releases/latest/download/";
+  var ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "";
+  var os = /win/i.test(ua) ? "win" : "mac";
+  var sizes = {};
+  function mb(n) { return (Math.round(n / 1e5) / 10) + "MB"; }
+  function setOS(o) {
+    os = o;
+    var other = o === "mac" ? "win" : "mac";
+    document.getElementById("dl-main").href = latest + FILES[o];
+    document.getElementById("dl-label").textContent = "Download for " + NAMES[o];
+    document.getElementById("dl-size").textContent = sizes[o] ? mb(sizes[o]) : "";
+    var alt = document.getElementById("dl-alt");
+    alt.textContent = "Download for " + NAMES[other];
+    alt.href = latest + FILES[other];
+    document.getElementById("t-mac").className = o === "mac" ? "on" : "";
+    document.getElementById("t-win").className = o === "win" ? "on" : "";
+    document.getElementById("p-mac").hidden = o !== "mac";
+    document.getElementById("p-win").hidden = o !== "win";
+  }
+  document.getElementById("t-mac").onclick = function () { setOS("mac"); };
+  document.getElementById("t-win").onclick = function () { setOS("win"); };
+  function track(name, title) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: title, event: true }); } catch (e) {}
+  }
+  document.getElementById("dl-main").addEventListener("click", function () { track("download-" + os, "Download for " + NAMES[os] + " (English page)"); });
+  document.getElementById("dl-alt").addEventListener("click", function () { var o = os === "mac" ? "win" : "mac"; track("download-" + o, "Download for " + NAMES[o] + " (English page, secondary link)"); });
+  var demo = document.getElementById("demo");
+  if (demo && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { demo.removeAttribute("autoplay"); demo.pause(); demo.controls = true; }
+  var vid = document.querySelector("#video video"), played = false;
+  if (vid) vid.addEventListener("play", function () { if (!played) { played = true; track("video-play", "Video play (English page)"); } });
+  setOS(os);
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  fetch("https://api.github.com/repos/" + REPO + "/releases/latest").then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
+    if (!rel) return;
+    (rel.assets || []).forEach(function (a) { for (var k in FILES) if (a.name === FILES[k]) sizes[k] = a.size; });
+    var v = String(rel.tag_name || "").replace(/^v/, "");
+    var d = rel.published_at ? new Date(rel.published_at) : null;
+    var when = d ? d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear() : "";
+    var meta = document.getElementById("meta");
+    var first = document.createElement("span");
+    first.textContent = "Version " + v + (when ? " · " + when : "");
+    meta.insertBefore(first, meta.firstChild);
+    setOS(os);
+    document.getElementById("news-title").textContent = "Version " + v + (when ? " · " + when : "");
+    if (rel.html_url) document.getElementById("news-link").href = rel.html_url;
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
