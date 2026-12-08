@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://transcriber.brener.info/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://transcriber.brener.info/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transcriber.brener.info/en/"/>
+  </url>
+  <url>
+    <loc>https://transcriber.brener.info/en/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://transcriber.brener.info/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transcriber.brener.info/en/"/>
+  </url>
+  <url>
+    <loc>https://transcriber.brener.info/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://transcriber.brener.info/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transcriber.brener.info/en/guide/"/>
+  </url>
+  <url>
+    <loc>https://transcriber.brener.info/en/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://transcriber.brener.info/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transcriber.brener.info/en/guide/"/>
+  </url>
+  <url>
+    <loc>https://transcriber.brener.info/feedback/</loc>
+  </url>
+  <url>
+    <loc>https://transcriber.brener.info/support-me/</loc>
+  </url>
+</urlset>
