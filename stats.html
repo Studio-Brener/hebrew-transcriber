@@ -55,7 +55,14 @@ td.num,th.num{text-align:center}
 .err:empty{display:none}
 .muted{color:var(--dim)}
 .nw{white-space:nowrap}
+.bars{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em;gap:12px;align-items:center;font-size:15px}
+.bar .t{height:10px;background:var(--bg2);border-radius:999px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.bar .n{color:var(--muted);font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
+h3{font-size:16px;font-weight:500;margin:22px 0 10px;color:var(--muted)}
 @media (max-width:760px){
+  .bar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 6.5em;font-size:14px}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   h1{font-size:26px}
   .tile .v{font-size:26px}
@@ -86,6 +93,21 @@ td.num,th.num{text-align:center}
     </div>
     <div class="err" id="gc-err"></div>
     <p class="note">לפי GoatCounter. מבקרים עם חוסם פרסומות לא נספרים. מדינות, מקורות הגעה ומכשירים: <a class="btn" href="https://heb-transcriber.goatcounter.com/" target="_blank" rel="noopener" style="margin-inline-start:6px">לפירוט המלא ב-GoatCounter ↗</a></p>
+  </section>
+
+  <section>
+    <div class="head"><h2>המדריך</h2></div>
+    <div class="tiles">
+      <div class="tile"><div class="k">ביקורים במדריך</div><div class="v" id="g-visits">–</div><div class="u" id="g-split"></div></div>
+      <div class="tile"><div class="k">נשארו 2 דקות ומעלה</div><div class="v" id="g-2m">–</div><div class="u" id="g-2m-p"></div></div>
+      <div class="tile"><div class="k">גללו עד הסוף</div><div class="v" id="g-end">–</div><div class="u" id="g-end-p"></div></div>
+      <div class="tile"><div class="k">שמרו כ-PDF</div><div class="v" id="g-print">–</div><div class="u" id="g-print-p"></div></div>
+    </div>
+    <h3>עד כמה קראו</h3>
+    <div class="bars" id="g-depth"></div>
+    <h3>אילו פרקים קראו</h3>
+    <div class="bars" id="g-sections"></div>
+    <p class="note">לפי אותו טווח זמן שנבחר למעלה, במדריך בעברית ובאנגלית יחד. פרק נחשב "נקרא" אחרי 8 שניות שהוא תפס חלק גדול מהמסך. זמן נספר רק כשהלשונית פתוחה מול הקורא. הנתונים נאספים מ-19.12.2026, אז ביקורים מלפני כן מורידים את האחוזים.</p>
   </section>
 
   <section>
@@ -170,6 +192,44 @@ td.num,th.num{text-align:center}
         if (!failed) { failed = true; $("gc-err").textContent = "לא הצלחתי לקרוא את הנתונים מ-GoatCounter."; }
       });
     });
+    loadGuide(q);
+  }
+
+  // Guide: visits, how far people read, and which sections
+  var SECTIONS = [["install","התקנה"],["setup","הגדרה ראשונה"],["services","שירותי תמלול"],["api-keys","מפתח API"],["transcribe","תמלול קליפים"],["channels","ערוצים ודוברים"],["text-panel","פאנל Text"],["settings","ההגדרות"],["files","קבצים ותיקיות"],["update","עדכון גרסה"],["troubleshooting","פתרון תקלות"]];
+  var DEPTH = [["guide-time-30s","נשארו 30 שניות"],["guide-time-2m","נשארו 2 דקות"],["guide-time-5m","נשארו 5 דקות"],["guide-depth-25","גללו רבע"],["guide-depth-50","גללו חצי"],["guide-depth-75","גללו שלושה רבעים"],["guide-depth-100","גללו עד הסוף"]];
+  function pct(n, of) { return of ? Math.min(100, Math.round(n / of * 100)) : 0; }
+  function bars(el, rows, of) {
+    $(el).innerHTML = rows.map(function (r) {
+      var p = pct(r[2], of);
+      return "<div class='bar'><span>" + r[1] + "</span><span class='t'><i style='width:" + p + "%'></i></span><span class='n'>" + fmt(r[2]) + (of ? " · " + p + "%" : "") + "</span></div>";
+    }).join("");
+  }
+  function loadGuide(q) {
+    ["g-visits", "g-2m", "g-end", "g-print"].forEach(function (id) { $(id).textContent = "…"; });
+    var paths = ["%2Fguide", "%2Fen%2Fguide%2F", "guide-print"].concat(DEPTH.map(function (d) { return d[0]; }), SECTIONS.map(function (x) { return "guide-read-" + x[0]; }));
+    Promise.all(paths.map(function (p) { return count(p, q); })).then(function (c) {
+      var by = {}; paths.forEach(function (p, i) { by[p] = c[i]; });
+      var he = by["%2Fguide"], en = by["%2Fen%2Fguide%2F"], v = he + en;
+      $("g-visits").textContent = fmt(v);
+      $("g-split").textContent = "עברית " + fmt(he) + " · אנגלית " + fmt(en);
+      [["g-2m", "guide-time-2m"], ["g-end", "guide-depth-100"], ["g-print", "guide-print"]].forEach(function (x) {
+        $(x[0]).textContent = fmt(by[x[1]]);
+        $(x[0] + "-p").textContent = v ? pct(by[x[1]], v) + "% מהביקורים" : "";
+      });
+      bars("g-depth", DEPTH.map(function (d) { return [d[0], d[1], by[d[0]]]; }), v);
+      bars("g-sections", SECTIONS.map(function (x) { return [x[0], x[1], by["guide-read-" + x[0]]]; }), v);
+    }).catch(function () {
+      ["g-visits", "g-2m", "g-end", "g-print"].forEach(function (id) { $(id).textContent = "–"; });
+      $("gc-err").textContent = "לא הצלחתי לקרוא את נתוני המדריך מ-GoatCounter.";
+    });
+  }
+  function count(path, q) {
+    return fetch(GC + path + ".json" + q).then(function (r) {
+      if (r.status === 404) return { count: 0 };
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (j) { return num(j.count); });
   }
   var btns = document.querySelectorAll("#range button");
   Array.prototype.forEach.call(btns, function (b) {

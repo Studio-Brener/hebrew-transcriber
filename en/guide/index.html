@@ -390,6 +390,44 @@ document.getElementById("print").addEventListener("click", function () {
 if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
   Array.prototype.forEach.call(document.querySelectorAll(".shot video"), function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
 }
+// Reading stats for the stats page: how far people scroll, how long they stay, and which sections they actually read.
+(function () {
+  var LANG = "en", sent = {};
+  function ev(path, title) {
+    if (sent[path]) return; sent[path] = 1;
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title + " (" + LANG + ")", event: true }); } catch (e) { sent[path] = 0; }
+  }
+  // Scroll depth
+  function depth() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    var p = h > 0 ? (scrollY / h) * 100 : 100;
+    [25, 50, 75, 100].forEach(function (m) { if (p >= (m === 100 ? 97 : m)) ev("guide-depth-" + m, "Guide: scrolled " + m + "%"); });
+  }
+  addEventListener("scroll", depth, { passive: true });
+  // Time on the page, only while the tab is visible
+  var secs = 0, TIMES = { 30: "30s", 120: "2m", 300: "5m" };
+  // A section counts as read after 8 seconds of being a large part of the screen
+  var NEED = 8, seen = {}, onScreen = {};
+  var secs_ = Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var vis = e.intersectionRect.height;
+        onScreen[e.target.id] = e.isIntersecting && vis >= Math.min(innerHeight * 0.4, e.boundingClientRect.height * 0.35);
+      });
+    }, { threshold: [0, 0.1, 0.2, 0.35, 0.5, 0.75, 1] });
+    secs_.forEach(function (s) { io.observe(s); });
+  }
+  setInterval(function () {
+    if (document.visibilityState !== "visible") return;
+    secs++;
+    if (TIMES[secs]) ev("guide-time-" + TIMES[secs], "Guide: stayed " + TIMES[secs]);
+    for (var id in onScreen) if (onScreen[id]) {
+      seen[id] = (seen[id] || 0) + 1;
+      if (seen[id] === NEED) ev("guide-read-" + id, "Guide: read section " + id);
+    }
+  }, 1000);
+})();
 </script>
 </body>
 </html>
