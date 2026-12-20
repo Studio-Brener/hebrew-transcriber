@@ -162,6 +162,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
       <tbody>
         <tr><td>Price</td><td>Very affordable</td><td>More expensive</td><td>Free</td></tr>
         <tr><td>Clips at once</td><td>Up to 20</td><td>Up to 10</td><td>Up to 2</td></tr>
+        <tr><td>Languages</td><td>Hebrew, English, or automatic detection that covers other languages too</td><td>Hebrew or English</td><td>Hebrew only</td></tr>
         <tr><td>Runs</td><td>Online</td><td>Online</td><td>On your computer</td></tr>
         <tr><td>Speaker detection</td><td>Yes</td><td>Yes</td><td>Only by channel, when each speaker has their own mic</td></tr>
         <tr><td>Balance in the panel</td><td>Yes, how much credit is left</td><td>No, only on their site</td><td>Not relevant</td></tr>
@@ -175,11 +176,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
     <p class="muted">With the online services, audio is sent only to the service you chose. API keys are stored in the Mac Keychain or in Windows Credential Manager, not in a plain file.</p>
 
     <h3>ElevenLabs · recommended</h3>
-    <p>For most work this is the service we recommend, for three reasons:</p>
+    <p>For most work this is the service we recommend, for four reasons:</p>
     <ul class="list">
       <li><b>It's very affordable</b>, much more so than HappyScribe.</li>
       <li><b>It transcribes up to 20 clips at once</b>, compared to 10 with HappyScribe, so a long queue finishes sooner.</li>
       <li><b>It handles several languages in the same clip well.</b> For example, an interview in Hebrew with sentences in English mixed in.</li>
+      <li><b>It can detect the language on its own.</b> Set the language to <span class="ui">Automatic</span>, and you can transcribe recordings in other languages too, such as German. Only ElevenLabs has this option (<a href="#language">details</a>).</li>
     </ul>
     <p>To connect it you need an API key. <a href="#key-elevenlabs">How to get one, step by step</a>. Once it's connected, the panel shows how much credit is left and when it renews.</p>
 
@@ -228,7 +230,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
     <h3 id="key-panel">Pasting the key into the panel</h3>
     <ol class="steps">
       <li><div><b>Open the settings</b><p>Click the gear at the top of the panel and go to the <span class="ui">Services</span> tab.</p></div></li>
-      <li><div><b>Click the key icon</b><p>Under <span class="ui">Online services</span>, in the service's row, there's a key icon (<span class="ui">Add an API key</span>). Click it and a field opens.</p></div></li>
+      <li><div><b>Click the key icon</b><p>Under <span class="ui">Online services</span>, in the service's row, there's a key icon (<span class="ui">Add an API key</span>). Click it and a field opens. The <span class="ui">Guide</span> button next to it opens this walkthrough on the site, in Hebrew.</p></div></li>
       <li><div><b>Paste and save</b><p>Paste the key into the <span class="ui">New key</span> field with <span class="menu">Cmd+V</span> on a Mac or <span class="menu">Ctrl+V</span> on Windows, and click <span class="ui">Save</span>.</p></div></li>
       <li><div><b>Check that it worked</b><p>The panel checks the key with the service before saving it. When everything is fine you'll see <span class="ui">The key is saved and checked</span>, and the service shows <span class="ui">Connected</span>. ElevenLabs also shows how much credit is left. Now you can pick the service in the panel and transcribe.</p></div></li>
     </ol>
@@ -265,10 +267,19 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
     <h3>Choose how to transcribe</h3>
     <ul class="list">
       <li><b>Transcription service</b>: one of the services you connected.</li>
-      <li><b>Language of the speech</b>: Hebrew or English.</li>
+      <li><b>Language of the speech</b>: Hebrew or English, and with ElevenLabs also <span class="ui">Automatic</span> (<a href="#language">details</a>). The local ivrit.ai model is for Hebrew only.</li>
       <li><b>Auto-import</b>: each transcript goes into its clip as soon as it's ready. Without this option, click <span class="ui">Import</span> in each clip's row.</li>
       <li><b>Redo transcribed</b>: transcribes again clips that already have a transcript. The panel doesn't overwrite the existing transcript. The new file is saved in the work folder, and you can import it by hand (see <a href="#troubleshooting">Troubleshooting</a>).</li>
     </ul>
+
+    <h3 id="language">Language of the speech and automatic detection</h3>
+    <p>When all the clips are in Hebrew, or all in English, pick that language in the menu. When a recording is in another language, or you don't know in advance which language is spoken, choose <span class="ui">Automatic</span>:</p>
+    <ul class="list">
+      <li>ElevenLabs detects the language of each clip on its own. That way one queue can hold clips in different languages, for example one in Hebrew and one in German.</li>
+      <li>The transcript goes into Premiere with the detected language.</li>
+      <li>The option appears in the menu only when ElevenLabs is the selected service. If you switch to another service, the panel goes back to Hebrew and tells you so.</li>
+    </ul>
+    <div class="note">Available from version 0.6.40. If it isn't in the menu, <a href="#update">update the plugin</a>.</div>
 
     <h3>Click "Transcribe"</h3>
     <p>Each clip in the queue goes through several stages: analyzing channels, extracting the channel, uploading (for online services), transcribing, refining timing and importing. At the end it shows <span class="ui">Done and imported</span>. The bottom of the panel shows how many clips are done, the total length and roughly how much time is left. The time estimate appears after the first transcription with each service.</p>
@@ -314,7 +325,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
         <tr><td><b>Services</b></td><td>API keys, local models, transcription on the graphics card, and how many clips are transcribed at once.</td></tr>
         <tr><td><b>Options</b></td><td><span class="ui">Longest segment</span>: the longest a line in the Text panel can be, from 3 to 600 seconds (default: 20).<br><span class="ui">Refine word timing</span>: moves word edges to the real silences in the audio, so a text-based cut lands in the right place.<br><span class="ui">Hover tips</span> and <span class="ui">Interface language</span>: Hebrew or English.</td></tr>
         <tr><td><b>Files</b></td><td>The work folder, and what to do with the files after import (see <a href="#files">Files and folders</a>).</td></tr>
-        <tr><td><b>About</b></td><td>The installed version, contact, the log file and the support page.</td></tr>
+        <tr><td><b>About</b></td><td>The installed version, contact, bug reports, the log file and the support page.</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -365,6 +376,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
       <dt>"The transcription stopped midway"</dt>
       <dd>The service may already have charged for the file. Check your account with the service before trying again.</dd>
 
+      <dt>"Automatic" isn't in the language menu</dt>
+      <dd>It works only with ElevenLabs, from version 0.6.40. Choose ElevenLabs in the service menu, and if it still isn't there, <a href="#update">update the plugin</a>.</dd>
+
       <dt>"The model is not installed" or "Download a model first"</dt>
       <dd>Download the model on the <span class="ui">Services</span> tab. If the download failed, click again and it resumes where it stopped. If it says <span class="ui">Not enough free disk space</span>, choose a models folder on another drive.</dd>
 
@@ -375,7 +389,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
       <dd>A screenshot of the panel, your OS version, and the log file. The <span class="ui">About</span> tab has a button that opens its folder. It's here:<br>
         <span class="os">Mac</span><span class="path">~/Library/Logs/premiere-transcriber.log</span><br>
         <span class="os">Windows</span><span class="path">%LOCALAPPDATA%\Premiere Transcriber\helper.log</span><br>
-        Send it to <a href="mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber">studio@brener.info</a>. You can also describe the problem in <a href="/feedback?type=bug">the feedback form</a> (in Hebrew, but you can write in English) and email the log file.</dd>
+        Send it to <a href="mailto:studio@brener.info?subject=Premiere%20Hebrew%20Transcriber">studio@brener.info</a>. You can also describe the problem in <a href="/feedback?type=bug">the feedback form</a> (in Hebrew, but you can write in English) and email the log file. The <span class="ui">Report a bug</span> button on the <span class="ui">About</span> tab opens the form and fills in the plugin version and operating system for you.</dd>
     </dl>
   </section>
 </main>
