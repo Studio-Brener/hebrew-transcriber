@@ -180,7 +180,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
     <ul class="list">
       <li><b>It's very affordable</b>, much more so than HappyScribe.</li>
       <li><b>It transcribes up to 20 clips at once</b>, compared to 10 with HappyScribe, so a long queue finishes sooner.</li>
-      <li><b>It handles several languages in the same clip well.</b> For example, an interview in Hebrew with sentences in English mixed in.</li>
+      <li><b>It transcribes clips that mix Hebrew and English well.</b> For example, an interview in Hebrew with sentences in English. Each language is written in its own script (<a href="#mixed">details</a>).</li>
       <li><b>It can detect the language on its own.</b> Set the language to <span class="ui">Automatic</span>, and you can transcribe recordings in other languages too, such as German. Only ElevenLabs has this option (<a href="#language">details</a>).</li>
     </ul>
     <p>To connect it you need an API key. <a href="#key-elevenlabs">How to get one, step by step</a>. Once it's connected, the panel shows how much credit is left and when it renews.</p>
@@ -280,6 +280,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;margin-top:64px;colo
       <li>The option appears in the menu only when ElevenLabs is the selected service. If you switch to another service, the panel goes back to Hebrew and tells you so.</li>
     </ul>
     <div class="note">Available from version 0.6.40. If it isn't in the menu, <a href="#update">update the plugin</a>.</div>
+    <p id="mixed"><b>Recordings that mix Hebrew and English:</b> transcribe them with ElevenLabs, set to <span class="ui">Hebrew</span> or <span class="ui">Automatic</span>. Both languages come out well, and each is written in its own script. HappyScribe transcribes the Hebrew well, but may make mistakes in the English parts. The local ivrit.ai model is for Hebrew only and doesn't suit such recordings, which is why its language menu shows only Hebrew.</p>
 
     <h3>Click "Transcribe"</h3>
     <p>Each clip in the queue goes through several stages: analyzing channels, extracting the channel, uploading (for online services), transcribing, refining timing and importing. At the end it shows <span class="ui">Done and imported</span>. The bottom of the panel shows how many clips are done, the total length and roughly how much time is left. The time estimate appears after the first transcription with each service.</p>
